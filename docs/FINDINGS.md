@@ -5,6 +5,11 @@ still open. Details live in the linked documents; item ids (V-nn) point to [VERI
 Nothing here is a certified or audited emission figure, and nothing is generalised beyond the cases
 studied.
 
+**Scope of every result below (stated 2026-11-09).** The gap is about informal manufacturing; the evidence is
+ASI returns of small *registered* factories (up to 50 persons), reported rather than metered, for electricity,
+coal and gas only. Nothing here has been shown for informal units. The paper outline is
+[PAPER_DRAFT.md](PAPER_DRAFT.md).
+
 ## 1. The gap, checked against the original papers (read 2026-10-26)
 
 | Claim | Evidence | Status |
@@ -58,6 +63,29 @@ in the main run and in both declared sensitivity runs. Full table and caveats:
    points (57%).
 5. **H5 (fix the biggest hotspot first) rests on 67 factories** and its interval nearly touches zero. Treat
    as weak.
+
+### Two more years: ASI 2024-25 and 2022-23 (declared before running, 2026-11-09)
+
+The same pre-specified run on the next and the previous survey year (about 24,000 small factories each, 2,257
+and 2,438 with two or more items) gives the same picture both times: all five hypotheses supported, Default
+error median 74-75% vs Estimated 6%, the "90%" placeholder interval covering the truth 78% of the time, top
+hotspot kept 96.7%, H5 on only 49 and 92 factories. A calibration-transfer test fitted per-fuel 90% ranges on
+2023-24 and applied them unchanged to the other two years: all twelve fuel-by-class cells landed at 88-91%
+coverage, while the placeholder ranges covered 22-65% except for electricity Estimated (95%). So the per-fuel
+ranges are stable across three consecutive years of the same survey. Not independent evidence for informal units
+or metered data (V-47). Detail: [RESULTS_ASI_2024-25.md](RESULTS_ASI_2024-25.md),
+[RESULTS_ASI_2022-23.md](RESULTS_ASI_2022-23.md).
+
+### Supporting analyses (declared before running, 2026-11-09)
+
+Details in [RESULTS_SUPPORTING_ANALYSES.md](RESULTS_SUPPORTING_ANALYSES.md). With state-level cluster bootstrap the
+calibration test is firm for electricity and for the Default class and less certain for estimated coal and LPG
+(inside the 85-95% band in 80-96% of draws). The trust values and ranges do not change H3 to H5 materially; H2
+depends on the ranges, and one multiplier cannot fix every profile. A Default scaled by output or fixed assets
+instead of headcount is no better (median error 60-93% for every scale). **The main threat is that ASI scrutiny
+may have thinned the tails: electricity rates are unusually uniform and the flag we fixed in advance fired in all
+three rounds, so the 6% electricity error is a lower bound.** Among factories with two or more inputs the trust
+index beats the naive predictor (rho -0.77 to -0.81 against 0.65 to 0.68).
 
 ### Exploratory textile cut (declared before running)
 

@@ -1,0 +1,179 @@
+{
+  "provenance": {
+    "fit_round": "2023-24",
+    "test_round": "2022-23",
+    "max_employees": 50,
+    "gas_item": "lpg",
+    "quantiles": [
+      0.05,
+      0.95
+    ],
+    "min_n": 100,
+    "n_boot": 1000,
+    "seed": 20261025,
+    "coverage_band": [
+      0.85,
+      0.95
+    ],
+    "created_utc": "2026-11-09T06:46:52Z",
+    "reference_quantity": "reported by the factory in the ASI return, not metered"
+  },
+  "cells": [
+    {
+      "item": "coal",
+      "class": "default",
+      "n_fit": 958,
+      "r05": 0.05127841238464162,
+      "r95": 12.838765320715657,
+      "n_test": 1010,
+      "test_year_r05": 0.05499104465178275,
+      "test_year_r95": 13.261169206505992,
+      "coverage_calibrated": 0.9,
+      "coverage_calibrated_ci95": [
+        0.879955418147592,
+        0.9170132601942712
+      ],
+      "placeholder_u": 0.5,
+      "coverage_placeholder": 0.2732673267326733,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.8428261981095572,
+        0.9507169535773367
+      ],
+      "share_draws_in_band": 0.923,
+      "n_boot": 1000,
+      "n_clusters_fit": 28,
+      "n_clusters_test": 27
+    },
+    {
+      "item": "coal",
+      "class": "estimated",
+      "n_fit": 959,
+      "r05": 0.5545399581296919,
+      "r95": 1.924829252320603,
+      "n_test": 1025,
+      "test_year_r05": 0.5885738124436329,
+      "test_year_r95": 2.1441236038633202,
+      "coverage_calibrated": 0.904390243902439,
+      "coverage_calibrated_ci95": [
+        0.8848484960904879,
+        0.9209120796871635
+      ],
+      "placeholder_u": 0.25,
+      "coverage_placeholder": 0.6253658536585366,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.8178529365110837,
+        0.9527756852268253
+      ],
+      "share_draws_in_band": 0.867,
+      "n_boot": 1000,
+      "n_clusters_fit": 22,
+      "n_clusters_test": 23
+    },
+    {
+      "item": "grid_electricity",
+      "class": "default",
+      "n_fit": 24107,
+      "r05": 0.07386906420135587,
+      "r95": 10.138872980626381,
+      "n_test": 23928,
+      "test_year_r05": 0.07827333817991895,
+      "test_year_r95": 10.358671723279874,
+      "coverage_calibrated": 0.9029170845870946,
+      "coverage_calibrated_ci95": [
+        0.8991007090926911,
+        0.9066041055338606
+      ],
+      "placeholder_u": 0.5,
+      "coverage_placeholder": 0.3203778000668673,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.8884438218113991,
+        0.9144490195579005
+      ],
+      "share_draws_in_band": 1.0,
+      "n_boot": 1000,
+      "n_clusters_fit": 36,
+      "n_clusters_test": 35
+    },
+    {
+      "item": "grid_electricity",
+      "class": "estimated",
+      "n_fit": 24104,
+      "r05": 0.8214287572065931,
+      "r95": 1.1842110607405185,
+      "n_test": 23928,
+      "test_year_r05": 0.8333335597035255,
+      "test_year_r95": 1.1851850967432198,
+      "coverage_calibrated": 0.9061768639251087,
+      "coverage_calibrated_ci95": [
+        0.9024168109532713,
+        0.9098065158131903
+      ],
+      "placeholder_u": 0.25,
+      "coverage_placeholder": 0.9511868940153795,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.867795176486354,
+        0.9394457798484601
+      ],
+      "share_draws_in_band": 0.998,
+      "n_boot": 1000,
+      "n_clusters_fit": 35,
+      "n_clusters_test": 35
+    },
+    {
+      "item": "lpg",
+      "class": "default",
+      "n_fit": 1569,
+      "r05": 0.02536214742594593,
+      "r95": 21.25966195300605,
+      "n_test": 1529,
+      "test_year_r05": 0.02226584962339387,
+      "test_year_r95": 22.360566308914326,
+      "coverage_calibrated": 0.8920863309352518,
+      "coverage_calibrated_ci95": [
+        0.8755398579081592,
+        0.9066675143343477
+      ],
+      "placeholder_u": 0.5,
+      "coverage_placeholder": 0.2158273381294964,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.8591144091855404,
+        0.9274895787221484
+      ],
+      "share_draws_in_band": 0.994,
+      "n_boot": 1000,
+      "n_clusters_fit": 32,
+      "n_clusters_test": 31
+    },
+    {
+      "item": "lpg",
+      "class": "estimated",
+      "n_fit": 1567,
+      "r05": 0.5859141740606106,
+      "r95": 2.046654467263215,
+      "n_test": 1529,
+      "test_year_r05": 0.590051645791329,
+      "test_year_r95": 2.2210800869982608,
+      "coverage_calibrated": 0.8933943754087639,
+      "coverage_calibrated_ci95": [
+        0.8769273597912685,
+        0.907889544969145
+      ],
+      "placeholder_u": 0.25,
+      "coverage_placeholder": 0.6527141922825376,
+      "verdict": "transferred",
+      "coverage_boot_ci95": [
+        0.8166779591372844,
+        0.9421170185031685
+      ],
+      "share_draws_in_band": 0.846,
+      "n_boot": 1000,
+      "n_clusters_fit": 27,
+      "n_clusters_test": 26
+    }
+  ]
+}

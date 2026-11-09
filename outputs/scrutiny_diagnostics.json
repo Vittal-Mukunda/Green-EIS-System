@@ -1,0 +1,215 @@
+{
+  "2022-23": {
+    "coal": {
+      "n": 1036,
+      "extreme_share": 0.07239382239382239,
+      "outside_wide_share": 0.015444015444015444,
+      "states_with_enough_records": 17,
+      "modal_rate_share_median": 0.06,
+      "modal_rate_share_max": 0.3333333333333333,
+      "modal_rate_flag": true,
+      "round_quantity_share": 0.4642857142857143,
+      "printed_rate_mismatch_share": 0.0,
+      "estimated_interval": [
+        0.5545399581296919,
+        1.924829252320603
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.9747634069400631,
+      "n_extreme_with_proxy": 74,
+      "stress_coverage": {
+        "q=2%": 0.8866571018651365,
+        "q=5%": 0.8613240418118467,
+        "q=10%": 0.8221729490022174
+      }
+    },
+    "grid_electricity": {
+      "n": 23928,
+      "extreme_share": 0.003761283851554664,
+      "outside_wide_share": 0.00041792042795051824,
+      "states_with_enough_records": 32,
+      "modal_rate_share_median": 0.14254988637217608,
+      "modal_rate_share_max": 0.4909090909090909,
+      "modal_rate_flag": true,
+      "round_quantity_share": 0.00940320962888666,
+      "printed_rate_mismatch_share": 0.0,
+      "estimated_interval": [
+        0.8214287572065931,
+        1.1842110607405185
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.9095981206477054,
+      "n_extreme_with_proxy": 90,
+      "stress_coverage": {
+        "q=2%": 0.8884086901226557,
+        "q=5%": 0.8630255846905798,
+        "q=10%": 0.8237971490228261
+      }
+    },
+    "lpg": {
+      "n": 1544,
+      "extreme_share": 0.09132124352331607,
+      "outside_wide_share": 0.02655440414507772,
+      "states_with_enough_records": 18,
+      "modal_rate_share_median": 0.046536796536796536,
+      "modal_rate_share_max": 0.21739130434782608,
+      "modal_rate_flag": false,
+      "round_quantity_share": 0.009715025906735751,
+      "printed_rate_mismatch_share": 0.0,
+      "estimated_interval": [
+        0.5859141740606106,
+        2.046654467263215
+      ],
+      "coverage_extreme": 0.028368794326241134,
+      "coverage_other": 0.9812680115273775,
+      "n_extreme_with_proxy": 141,
+      "stress_coverage": {
+        "q=2%": 0.8764330895051851,
+        "q=5%": 0.8522026810715009,
+        "q=10%": 0.8147556862194436
+      }
+    }
+  },
+  "2023-24": {
+    "coal": {
+      "n": 978,
+      "extreme_share": 0.07770961145194274,
+      "outside_wide_share": 0.015337423312883436,
+      "states_with_enough_records": 17,
+      "modal_rate_share_median": 0.05,
+      "modal_rate_share_max": 0.171875,
+      "modal_rate_flag": false,
+      "round_quantity_share": 0.43660531697341515,
+      "printed_rate_mismatch_share": 0.002044989775051125,
+      "estimated_interval": [
+        0.5545399581296919,
+        1.924829252320603
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.9762443438914027,
+      "n_extreme_with_proxy": 75,
+      "stress_coverage": {
+        "q=2%": 0.8822507105031794,
+        "q=5%": 0.8570435473459457,
+        "q=10%": 0.8180870224665845
+      }
+    },
+    "grid_electricity": {
+      "n": 24107,
+      "extreme_share": 0.0038163189115194758,
+      "outside_wide_share": 0.0005392624548886216,
+      "states_with_enough_records": 33,
+      "modal_rate_share_median": 0.11743450767841011,
+      "modal_rate_share_max": 0.4010416666666667,
+      "modal_rate_flag": true,
+      "round_quantity_share": 0.009623760733396939,
+      "printed_rate_mismatch_share": 4.148172729912474e-05,
+      "estimated_interval": [
+        0.8214287572065931,
+        1.1842110607405185
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.9033816425120773,
+      "n_extreme_with_proxy": 92,
+      "stress_coverage": {
+        "q=2%": 0.882287863701737,
+        "q=5%": 0.8570796390245444,
+        "q=10%": 0.8181214736143378
+      }
+    },
+    "lpg": {
+      "n": 1579,
+      "extreme_share": 0.08233058898036733,
+      "outside_wide_share": 0.018999366687777075,
+      "states_with_enough_records": 18,
+      "modal_rate_share_median": 0.03306010928961749,
+      "modal_rate_share_max": 0.11363636363636363,
+      "modal_rate_flag": false,
+      "round_quantity_share": 0.01013299556681444,
+      "printed_rate_mismatch_share": 0.0,
+      "estimated_interval": [
+        0.5859141740606106,
+        2.046654467263215
+      ],
+      "coverage_extreme": 0.007692307692307693,
+      "coverage_other": 0.9798190675017397,
+      "n_extreme_with_proxy": 130,
+      "stress_coverage": {
+        "q=2%": 0.8816904268948266,
+        "q=5%": 0.8567190520604687,
+        "q=10%": 0.8181269273164614
+      }
+    }
+  },
+  "2024-25": {
+    "coal": {
+      "n": 895,
+      "extreme_share": 0.09720670391061452,
+      "outside_wide_share": 0.024581005586592177,
+      "states_with_enough_records": 15,
+      "modal_rate_share_median": 0.06896551724137931,
+      "modal_rate_share_max": 0.21428571428571427,
+      "modal_rate_flag": false,
+      "round_quantity_share": 0.464804469273743,
+      "printed_rate_mismatch_share": 0.0011173184357541898,
+      "estimated_interval": [
+        0.5545399581296919,
+        1.924829252320603
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.9746514575411914,
+      "n_extreme_with_proxy": 86,
+      "stress_coverage": {
+        "q=2%": 0.861624649859944,
+        "q=5%": 0.8370068027210884,
+        "q=10%": 0.798961038961039
+      }
+    },
+    "grid_electricity": {
+      "n": 24431,
+      "extreme_share": 0.0040931603290900904,
+      "outside_wide_share": 0.0009414268756907208,
+      "states_with_enough_records": 32,
+      "modal_rate_share_median": 0.12830853194606875,
+      "modal_rate_share_max": 0.42028985507246375,
+      "modal_rate_flag": true,
+      "round_quantity_share": 0.007572346608816667,
+      "printed_rate_mismatch_share": 4.0931603290900904e-05,
+      "estimated_interval": [
+        0.8214287572065931,
+        1.1842110607405185
+      ],
+      "coverage_extreme": 0.0,
+      "coverage_other": 0.8992107859256824,
+      "n_extreme_with_proxy": 100,
+      "stress_coverage": {
+        "q=2%": 0.8779703137190688,
+        "q=5%": 0.8528854476128096,
+        "q=10%": 0.8141179272667728
+      }
+    },
+    "lpg": {
+      "n": 1461,
+      "extreme_share": 0.08966461327857632,
+      "outside_wide_share": 0.023956194387405885,
+      "states_with_enough_records": 17,
+      "modal_rate_share_median": 0.041666666666666664,
+      "modal_rate_share_max": 0.14814814814814814,
+      "modal_rate_flag": false,
+      "round_quantity_share": 0.006844626967830253,
+      "printed_rate_mismatch_share": 0.0006844626967830253,
+      "estimated_interval": [
+        0.5859141740606106,
+        2.046654467263215
+      ],
+      "coverage_extreme": 0.03816793893129771,
+      "coverage_other": 0.9863636363636363,
+      "n_extreme_with_proxy": 131,
+      "stress_coverage": {
+        "q=2%": 0.883844565335459,
+        "q=5%": 0.8596823760096258,
+        "q=10%": 0.8223408106878836
+      }
+    }
+  }
+}

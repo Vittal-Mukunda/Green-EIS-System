@@ -1,0 +1,56 @@
+{
+  "2022-23": {
+    "random_mix_units": 2418,
+    "rho_trust_index": -0.7714283219692268,
+    "rho_default_share": 0.6512460855557664,
+    "rho_trust_index_ci95": [
+      -0.7992825453666516,
+      -0.7456578394451088
+    ],
+    "rho_default_share_ci95": [
+      0.6270767260007387,
+      0.6788229847069541
+    ],
+    "bills_only_units": 2412,
+    "thin_lead_units": 125,
+    "thin_lead_kept": 0.76,
+    "thick_lead_units": 2287,
+    "thick_lead_kept": 0.9785745518146043
+  },
+  "2023-24": {
+    "random_mix_units": 2422,
+    "rho_trust_index": -0.7900607451350122,
+    "rho_default_share": 0.6752377106532421,
+    "rho_trust_index_ci95": [
+      -0.8150738347021451,
+      -0.7628535840777724
+    ],
+    "rho_default_share_ci95": [
+      0.6526280376486903,
+      0.6993205272522034
+    ],
+    "bills_only_units": 2411,
+    "thin_lead_units": 108,
+    "thin_lead_kept": 0.5740740740740741,
+    "thick_lead_units": 2303,
+    "thick_lead_kept": 0.9821971341728181
+  },
+  "2024-25": {
+    "random_mix_units": 2241,
+    "rho_trust_index": -0.8077832478640506,
+    "rho_default_share": 0.6700299193695236,
+    "rho_trust_index_ci95": [
+      -0.82179947914584,
+      -0.7930184486678288
+    ],
+    "rho_default_share_ci95": [
+      0.6514987768496734,
+      0.6905648176726086
+    ],
+    "bills_only_units": 2228,
+    "thin_lead_units": 111,
+    "thin_lead_kept": 0.6666666666666666,
+    "thick_lead_units": 2117,
+    "thick_lead_kept": 0.9829948039678791
+  }
+}

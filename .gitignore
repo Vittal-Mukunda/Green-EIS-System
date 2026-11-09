@@ -24,3 +24,20 @@ outputs/*
 !outputs/study_asi_2023-24*.json
 # aggregate ASI facts for the research-gap pages (counts, shares, quantiles; no factory-level rows; V-40)
 !outputs/gap_evidence_asi_2023-24.json
+# aggregate results of the two held-out rounds and the supporting analyses (no factory-level rows; published
+# with the owner's go-ahead of 2026-11-09); the Overall Findings page reads them
+!outputs/study_asi_2022-23*.json
+!outputs/study_asi_2024-25*.json
+!outputs/calibration_transfer_2023-24_to_*.json
+!outputs/multi_item_h3_h4.json
+!outputs/sensitivity_trust.json
+!outputs/scrutiny_diagnostics.json
+!outputs/default_proxy_alternatives.json
+
+# LaTeX build files (paper/)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.bbl
+paper/*.blg

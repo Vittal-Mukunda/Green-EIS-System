@@ -24,6 +24,11 @@ improving the data is worth the effort. The label and its numbers (ref §6.5) ar
 > default) predict the error of a unit's calculated emissions and the stability of its hotspot ranking, and
 > does using them to decide which data to improve first outperform ignoring them?
 
+**Scope of the evidence (added 2026-11-09, see §10).** The problem is motivated by the informal sector, but the
+question as worded is about small manufacturing units, and the only unit-level data obtained are ASI returns of
+small *registered* factories. The study therefore answers the question for small registered factories and for
+the quantities they report under three fixed fuel lines; it does not test informal units.
+
 Sub-questions: (a) how large are the realised errors of "estimated" and "default" inputs against measured
 values; (b) are the placeholder ranges calibrated; (c) does the trust index track realised error; (d) when
 is the top hotspot robust; (e) which improvement rule reduces error fastest.
@@ -147,3 +152,85 @@ Process emissions, Scope 3, LCA, real-time sensors, certification, bill/invoice 
   identical to the main run. It is reported as exploratory whatever it shows, including "insufficient data"
   (fewer than 10 clusters) and verdicts resting on few rows. No other sector cut is declared. The result may
   not be used to change any threshold, proxy rule or profile.
+- **2026-11-09, second round of ASI (2024-25) as a held-out year; written before any outcome was computed.**
+  The owner supplied the public ASI 2024-25 unit-level files (CSV, same Blocks A-J as 2023-24; 71,134
+  factories, 59,205 open, 36 states). Only counts were looked at: electricity (kWh), coal (tonnes) and gas
+  (kg) carry quantity and value as before; petrol/diesel/oil and other fuel still carry none; own-generated
+  electricity now carries a quantity (kWh) but never a value, so it stays unusable. Two runs are fixed now.
+  **R1, replication:** exactly the settings of the 2023-24 main run (open factories, at most 50 persons,
+  gas as LPG, state as price group and bootstrap cluster, persons as Default scale, seed 20261025, 1000
+  draws, same profiles, thresholds and Holm correction). Proxies are fitted inside 2024-25 only. The two
+  declared sensitivity runs (gas as natural gas; at most 100 persons) are repeated and no others.
+  **R2, calibration transfer:** for each fuel (electricity, coal, LPG) and proxy class (Estimated, Default)
+  take the ratio r = reference quantity / proxy quantity per item record. From the 2023-24 main-run case
+  table take the 5th and 95th percentiles of r, giving a nominal 90% interval [r05, r95] x proxy. Apply it
+  unchanged to the 2024-25 records and report the share whose reference falls inside (coverage), next to the
+  coverage of the placeholder interval proxy x (1 +/- u) with u = 25% (Estimated) and 50% (Default). A cell
+  with at least 100 records in 2024-25 counts as **transferred** if coverage is within [85%, 95%]; fewer
+  records: reported as insufficient. This is a test of whether per-fuel ranges fitted in one year hold in
+  the next, not a change to the system's placeholder values; the dashboard's values change only through a
+  later logged entry. Both runs are reported whatever they show, including failures. Known limits: both
+  years are the same survey and the same proxy rules, and the reference is reported, not metered.
+- **2026-11-09 (later), third round: ASI 2022-23 as a second held-out year; written before any 2022-23 outcome
+  was computed.** The owner supplied the public ASI 2022-23 per-block CSV files (68,462 factories, 56,230 open,
+  35 states). Only counts were looked at before this entry (24,350 small factories, 23,979 with at least one
+  item, 2,438 with two or more; electricity, coal and gas lines usable exactly as in the other rounds). One
+  layout difference was found and handled from the schedule, not from any result: 2022-23 Block E has no
+  transgender row, so total employees is serial 9 (not 10); serial 9 equals serials 5 + 6 + 7 + 8 for the
+  factories inspected. Two runs are fixed now, both with every setting and criterion of the 2026-11-09 entry
+  above. **R1 (2022-23):** replication of H1-H5 at the 2023-24 settings, plus the same two declared sensitivity
+  runs. **R2 (2022-23):** the per-fuel ranges fitted on 2023-24 are applied unchanged to 2022-23 (backwards in
+  time), same cell rule (at least 100 records, coverage within [85%, 95%]). Descriptive only, no test: each
+  test year's own 5th and 95th percentile of r are listed beside the fitted ones. Nothing else is declared.
+- **2026-11-09 (after the three rounds were run), reframing of scope; no hypothesis, threshold, proxy rule,
+  profile or range was changed.** The paper will state its population as **small registered factories** (ASI,
+  up to 50 persons), used as a stand-in for informal units, and will not say any result holds for the informal
+  sector. Reason: the motivating gap is informal manufacturing, the data are registered factories (smallest about
+  10 workers), survey weights were ignored, and the reference is reported rather than metered. The research
+  question's wording ("small Indian manufacturing units") is kept, with the scope sentence added in §2. The
+  planned paper is outlined in `docs/PAPER_DRAFT.md`, with its analyses still to be declared there before they
+  are run (cluster-bootstrap intervals, trust-value sensitivity, a better Default proxy, data-editing check).
+- **2026-11-09 (after the three rounds were run), four supporting analyses declared before any of them was run.**
+  All use the same three rounds, population (open, at most 50 persons), gas as LPG, seed 20261025 and the proxies
+  of the main run; none changes a hypothesis, threshold or the system's placeholder values. Layout facts used,
+  found from the schedule and by arithmetic on the files, not from any result: Block C holds fixed assets, and
+  the grand total of net closing value (column 13) is serial 10 in 2022-23 and 2023-24 and serial 13 in 2024-25
+  (it equals land + subtotal + capital work in progress for every factory in all three rounds); Block J lists
+  products, and total output is the sum of column 13 (ex-factory value) over product rows, the row with item code
+  9995000 being the printed total.
+  **A1, cluster-bootstrap intervals for the calibration test.** For each fuel-by-class cell and each test round,
+  1,000 draws: resample states with replacement in the fitting round (2023-24) and refit [r05, r95], resample
+  states with replacement in the test round and compute the coverage of the refitted interval. Report the
+  2.5th and 97.5th percentiles of coverage and the share of draws inside 85-95%. The verdict (point coverage in
+  [85%, 95%], at least 100 records) is unchanged; the interval is reported beside it.
+  **A2, sensitivity to the placeholder trust values and ranges** (H2 to H5, point estimates, all three rounds, 50
+  bootstrap draws since only point estimates are read). Score sets for measured / estimated / default: base
+  1.0 / 0.6 / 0.3, compressed 1.0 / 0.8 / 0.5, stretched 1.0 / 0.4 / 0.1. Range sets: the placeholder ranges
+  (5 / 25 / 50%) times k for k = 0.5, 1, 2, 3, 5. H4 and H5 depend on the scores only through their order, so
+  they are expected not to change; the run checks that. H2's pooled coverage is reported against k.
+  **A3, diagnostics on ASI scrutiny (descriptive, no test).** For each round and each of the three fuel lines in
+  the main population: (a) share of records whose rate (value / quantity) lies outside 0.5 to 2 times the state
+  median ("extreme"), and outside 0.25 to 4; (b) share of records whose rate, rounded to 0.01, equals the state's
+  modal rate, as a median over states and the largest state share; (c) share of quantities that are exact
+  multiples of 100 (kWh, kg) or of 1 tonne for coal; (d) share where the printed rate differs from value /
+  quantity by more than 1%; (e) coverage of the 2023-24 per-fuel ranges separately for extreme and other records,
+  and a stress coverage if editing had removed a further share q = 2, 5 or 10% of records with the extreme
+  records' coverage: [(1 - p) c_n + (p + q) c_e] / (1 + q), p the extreme share, c_n and c_e the coverages of
+  the other and extreme records. Flags fixed in advance: a median state modal-rate share above 10%, or any state
+  above 25%, is read as a sign of imputed rates.
+  **A4, alternative Default proxies.** The Default proxy's scale is changed from persons to (i) total output
+  value (Block J, Rs) and (ii) total net fixed assets at closing (Block C, Rs); both are independent of the
+  fuel bill being predicted. Comparisons use the common set of main-population factories with persons, output and
+  assets all positive. Selection rule, applied on 2023-24 only: the winner is the scale with the lowest mean over
+  the three fuels of the median absolute Default error; it replaces persons only if that mean is at least 10%
+  below persons' (ratio at most 0.9), otherwise persons stays. If a scale wins: H1 and H2 are rerun with it for
+  all three rounds (common set, main settings, 1,000 draws), and its per-fuel Default ranges are fitted on
+  2023-24 and tested on the other two rounds under the same cell rule. If persons stays, the three scales'
+  per-fuel errors are reported and nothing else is run. Per-fuel median and 90th-percentile Default errors of all
+  three scales in all three rounds are reported either way (descriptive).
+- **2026-11-09 (later), one more exploratory report declared before it was run (analysis B1).** For each round, at the
+  main settings and with the existing proxies and profiles: among factories with two or more inputs, within
+  `random_mix`, Spearman's rho of the trust index with the absolute total error and of the share of emissions from
+  Default inputs with the absolute total error, each with a state-level cluster-bootstrap 95% interval (1,000
+  draws); and, for H4, the number of factories with a thin lead (under 10 percentage points) under `bills_only`
+  and how often the top source is kept among them and among the others. Exploratory; no verdict changes.

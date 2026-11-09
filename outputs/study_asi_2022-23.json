@@ -1,0 +1,285 @@
+{
+  "tests": {
+    "H1": {
+      "name": "H1",
+      "statement": "Default inputs have larger realised error than Estimated inputs",
+      "estimate": {
+        "median_difference": 0.6636220379309035,
+        "ci95": [
+          0.6432879430320618,
+          0.6901573159735356
+        ],
+        "median_abs_error_estimated": 0.06235301593883394,
+        "median_abs_error_default": 0.7510664593549415
+      },
+      "falsified_p": 0.000999000999000999,
+      "n_clusters": 35,
+      "n_rows": 26441,
+      "note": "",
+      "adjusted_p": 0.004995004995004995,
+      "verdict": "supported"
+    },
+    "H2": {
+      "name": "H2",
+      "statement": "The placeholder uncertainty ranges are miscalibrated",
+      "estimate": {
+        "q90_abs_error_estimated": 0.21111110867461005,
+        "q90_abs_error_default": 5.932888449196052,
+        "placeholder_u": {
+          "estimated": 0.25,
+          "default": 0.5
+        },
+        "pooled_coverage": 0.7819993738912658,
+        "coverage_by_profile": {
+          "bills_only": 0.9747422034818186,
+          "invoices_main": 0.9994161558029943,
+          "minimal": 0.3218179539663311,
+          "random_mix": 0.8315038190241663
+        },
+        "ci95_q90_estimated": [
+          0.19184298887256107,
+          0.23524826382695727
+        ],
+        "ci95_q90_default": [
+          4.803128737974294,
+          7.4214852814763725
+        ],
+        "ci95_coverage": [
+          0.7772406045392094,
+          0.7856579756958165
+        ]
+      },
+      "falsified_p": 0.000999000999000999,
+      "n_clusters": 35,
+      "n_rows": 26441,
+      "note": "The nominal interval is read as a 90% interval (design decision pending).",
+      "adjusted_p": 0.004995004995004995,
+      "verdict": "supported"
+    },
+    "H3": {
+      "name": "H3",
+      "statement": "The trust index tracks realised total error",
+      "estimate": {
+        "spearman_rho_pooled": -0.9697814086016012,
+        "ci95_pooled": [
+          -0.9713535143898124,
+          -0.9681109202049343
+        ],
+        "spearman_rho_within_random_mix": -0.9171095634524004,
+        "ci95_within_random_mix": [
+          -0.9228967274356107,
+          -0.9116602109563142
+        ],
+        "naive_default_share_rho": 0.8621451914079017
+      },
+      "falsified_p": 0.000999000999000999,
+      "n_clusters": 35,
+      "n_rows": 95830,
+      "note": "Both the pooled and the within-random_mix correlations must be negative. naive_default_share_rho (share of emissions from Default inputs vs error) is descriptive.",
+      "adjusted_p": 0.004995004995004995,
+      "verdict": "supported"
+    },
+    "H4": {
+      "name": "H4",
+      "statement": "The top hotspot is usually robust, but less so when the lead is thin",
+      "estimate": {
+        "p_top1_kept": 0.9672470978441128,
+        "ci95": [
+          0.9572822866007515,
+          0.9755846364216952
+        ],
+        "p_kept_thin_lead": 0.76,
+        "p_kept_thick_lead": 0.9785745518146043,
+        "thin_lead_below": 0.1,
+        "floor": 0.8
+      },
+      "falsified_p": 0.000999000999000999,
+      "n_clusters": 28,
+      "n_rows": 2412,
+      "note": "Units with a single energy item are excluded (the top hotspot is trivially kept).",
+      "adjusted_p": 0.004995004995004995,
+      "verdict": "supported"
+    },
+    "H5": {
+      "name": "H5",
+      "statement": "Upgrading the largest hotspot's input first cuts total error more than the alternatives",
+      "estimate": {
+        "margin_over_best_alternative": 0.04221453928694517,
+        "ci95": [
+          0.01465402466141518,
+          0.06330145070410992
+        ],
+        "mean_error_reduction": {
+          "largest_first": 0.1391817372574841,
+          "lowest_trust_first": 0.09696719797053892,
+          "random": 0.077152497237542
+        }
+      },
+      "falsified_p": 0.002997002997002997,
+      "n_clusters": 18,
+      "n_rows": 92,
+      "note": "Reduction in |relative total error| after upgrading one input to Measured; positive is better. Base profile bills_only.",
+      "adjusted_p": 0.004995004995004995,
+      "verdict": "supported"
+    }
+  },
+  "descriptives": {
+    "excluded": {
+      "bills_only: a needed proxy could not be formed": 26,
+      "random_mix: a needed proxy could not be formed": 20,
+      "minimal: a needed proxy could not be formed": 40
+    },
+    "by_profile": {
+      "bills_only": {
+        "units": 23953,
+        "mean_abs_total_error": 0.012629533410907537,
+        "median_abs_total_error": 0.0,
+        "mean_trust_index": 0.9813347925684425,
+        "coverage": 0.9747422034818186,
+        "top1_kept": 0.9672470978441128,
+        "mean_kendall_tau": 0.9358761746821449
+      },
+      "invoices_main": {
+        "units": 23979,
+        "mean_abs_total_error": 0.00011546153136190315,
+        "median_abs_total_error": 0.0,
+        "mean_trust_index": 0.9998454578430869,
+        "coverage": 0.9994161558029943,
+        "top1_kept": 0.9991796554552912,
+        "mean_kendall_tau": 0.9972655181843041
+      },
+      "minimal": {
+        "units": 23939,
+        "mean_abs_total_error": 3.070185126423666,
+        "median_abs_total_error": 0.7304920610803851,
+        "mean_trust_index": 0.29999999999999993,
+        "coverage": 0.3218179539663311,
+        "top1_kept": 0.8019182652210175,
+        "mean_kendall_tau": 0.6169029747011399
+      },
+      "random_mix": {
+        "units": 23959,
+        "mean_abs_total_error": 0.8179175279019156,
+        "median_abs_total_error": 0.027058811258307208,
+        "mean_trust_index": 0.6998154776457227,
+        "coverage": 0.8315038190241663,
+        "top1_kept": 0.9255583126550868,
+        "mean_kendall_tau": 0.8519437551695617
+      }
+    },
+    "item_errors_by_item": {
+      "coal": {
+        "eps_estimated": {
+          "n": 1025,
+          "median_abs": 0.17860052235725854,
+          "q90_abs": 0.621379807512601
+        },
+        "eps_default": {
+          "n": 1010,
+          "median_abs": 0.8035544054826677,
+          "q90_abs": 8.044013769540078
+        }
+      },
+      "grid_electricity": {
+        "eps_estimated": {
+          "n": 23928,
+          "median_abs": 0.058823504070066875,
+          "q90_abs": 0.174444354073829
+        },
+        "eps_default": {
+          "n": 23928,
+          "median_abs": 0.7400045327508361,
+          "q90_abs": 5.498930420454728
+        }
+      },
+      "lpg": {
+        "eps_estimated": {
+          "n": 1529,
+          "median_abs": 0.18206520635729342,
+          "q90_abs": 0.6096015939038448
+        },
+        "eps_default": {
+          "n": 1529,
+          "median_abs": 0.8853345705703355,
+          "q90_abs": 15.073616953983878
+        }
+      }
+    },
+    "item_errors": {
+      "eps_estimated": {
+        "n": 26482,
+        "median_abs": 0.06245974015362758,
+        "q90_abs": 0.21228584470037953,
+        "mean_signed": 0.015083637976764267
+      },
+      "eps_default": {
+        "n": 26467,
+        "median_abs": 0.7512248111769877,
+        "q90_abs": 5.965414205594646,
+        "mean_signed": 3.9354762971739325
+      }
+    }
+  },
+  "settings": {
+    "n_boot": 1000,
+    "seed": 20261025,
+    "alpha": 0.05,
+    "min_clusters": 10,
+    "min_rows": 30,
+    "coverage_band": [
+      0.8,
+      0.95
+    ],
+    "calibration_factor": 1.5,
+    "top1_floor": 0.8
+  },
+  "provenance": {
+    "source": "ASI 2022-23, gas as lpg, up to 50 persons",
+    "synthetic": false,
+    "banner": "",
+    "reference_quantity": "reported by the factory in the ASI return (purchase records), not metered",
+    "created_utc": "2026-11-09T06:07:38Z",
+    "rows_dropped": {},
+    "data_log": {
+      "round": "2022-23",
+      "max_employees": 50,
+      "gas_item": "lpg",
+      "factories in file": 68462,
+      "open factories": 56230,
+      "open with persons recorded": 56229,
+      "small (persons <= max_employees)": 24350,
+      "dropped: industry code unusable": 0,
+      "dropped: unit code not convertible": 0,
+      "item records": 26508,
+      "factories with at least one item": 23979,
+      "records: grid_electricity": 23928,
+      "records: lpg": 1544,
+      "records: coal": 1036,
+      "factories with two or more items": 2438,
+      "clusters (states)": 35
+    },
+    "units": 23979,
+    "rows": 26508,
+    "clusters": 35,
+    "trust_config": {
+      "status": "placeholder",
+      "scores": {
+        "measured": "1.0",
+        "estimated": "0.6",
+        "default": "0.3"
+      },
+      "uncertainty": {
+        "measured": "0.05",
+        "estimated": "0.25",
+        "default": "0.50"
+      }
+    },
+    "profiles": [
+      "bills_only",
+      "minimal",
+      "invoices_main",
+      "random_mix"
+    ],
+    "only_sector": null
+  }
+}

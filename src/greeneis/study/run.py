@@ -94,7 +94,11 @@ def main(argv: list[str] | None = None) -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument("--source", choices=["synthetic", "csv", "asi"], default="synthetic")
-    ap.add_argument("--path", help="case-table CSV (csv) or merged ASI file (asi)")
+    ap.add_argument(
+        "--path",
+        help="case-table CSV (csv); merged ASI file or a folder of A25/E25/H25 CSV files (asi)",
+    )
+    ap.add_argument("--round", default=asi.ROUND, help="asi: survey round label, e.g. 2024-25")
     ap.add_argument("--max-employees", type=int, default=50, help="asi: largest factory kept")
     ap.add_argument(
         "--gas-item", choices=["lpg", "natural_gas"], default="lpg", help="asi: what 'gas' is"
@@ -117,7 +121,12 @@ def main(argv: list[str] | None = None) -> None:
     elif args.source == "asi":
         if not args.path:
             ap.error("--path is required with --source asi")
-        built = asi.build_cases(asi.read_blocks(args.path), args.max_employees, args.gas_item)
+        blocks = (
+            asi.read_blocks_csv(args.path)
+            if Path(args.path).is_dir()
+            else asi.read_blocks(args.path)
+        )
+        built = asi.build_cases(blocks, args.max_employees, args.gas_item, args.round)
         frame, data_log = built.cases, built.log
         reference = "reported by the factory in the ASI return (purchase records), not metered"
         source = (
@@ -134,7 +143,13 @@ def main(argv: list[str] | None = None) -> None:
     if args.only_sector:
         source += f", {args.only_sector} only (exploratory cut)"
     result = run_study(
-        frame, source, reference, args.seed, args.boot, data_log=data_log, only_sector=args.only_sector
+        frame,
+        source,
+        reference,
+        args.seed,
+        args.boot,
+        data_log=data_log,
+        only_sector=args.only_sector,
     )
     out = write(result, args.out)
     print(f"wrote {out}")
