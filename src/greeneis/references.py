@@ -149,14 +149,15 @@ REFERENCES: Final[tuple[Reference, ...]] = (
         "supporting",
         "CSTEP",
         "2024",
-        "Scope for deep decarbonisation in the MSME manufacturing sector (report page)",
-        "CSTEP, 28 June 2024",
-        "abstract_only",
+        "Scope for deep decarbonisation in the MSME manufacturing sector",
+        "CSTEP, Bengaluru, report CSTEP-RR-2024-03, June 2024",
+        "read_original",
         url="https://cstep.in/publication/scope-for-deep-decarbonisation-in-the-msme-manufacturing-sector/",
         ref_id="S5",
-        note="Page title, date and the seven clusters were re-checked on 2026-10-26. The page does not "
-        "state the number of units; the figure of 66 units comes from news coverage (energetica2024) via "
-        "the reference document. The report PDF was not read.",
+        note="Report PDF (97 pages) text read on 2026-11-09, its figures not (V-49): 66 units in seven "
+        "clusters, 12 of them in Ludhiana and 10 in Tiruppur; audits by BEE-certified energy auditors with "
+        "measuring instruments (section 2.2); unit reports handed to the owners for confidentiality "
+        "(section 2.7); 'deficiencies in monitoring of fuel and energy usage' listed in Tables 7 and 13.",
     ),
     Reference(
         "cstep_project",
@@ -223,6 +224,75 @@ REFERENCES: Final[tuple[Reference, ...]] = (
         "document's register.",
     ),
     Reference(
+        "ciroth2016",
+        "supporting",
+        "Ciroth, A., Muller, S., Weidema, B., & Lesage, P.",
+        "2016",
+        "Empirically based uncertainty factors for the pedigree matrix in ecoinvent",
+        "The International Journal of Life Cycle Assessment, 21(9), 1338-1348",
+        "read_original",
+        doi="10.1007/s11367-013-0670-5",
+        note="Read in full on 2026-11-09 (PDF supplied by the owner; online 2013-12-20, volume 21 of 2016). "
+        "Factors are ratios of the geometric standard deviation of data-set groups sorted by pedigree score "
+        "to that of the best group; sources GEMIS, E-PRTR, NATS, TREMOD and GREET; factors at most 2.80; the "
+        "non-qualified-estimate candidate (above 50) was dropped; no out-of-sample coverage test. Closest "
+        "prior work; the paper (Section II-D) states how this study differs.",
+    ),
+    Reference(
+        "muller2014",
+        "supporting",
+        "Muller, S., Lesage, P., Ciroth, A., Mutel, C., Weidema, B. P., & Samson, R.",
+        "2016",
+        "The application of the pedigree approach to the distributions foreseen in ecoinvent v3",
+        "The International Journal of Life Cycle Assessment, 21(9), 1327-1337",
+        "read_original",
+        doi="10.1007/s11367-014-0759-5",
+        note="Read in full on 2026-11-09 (PDF supplied by the owner; online 2014-05-29, volume 21 of 2016). "
+        "Carries the pedigree approach from the lognormal to the other ecoinvent v3 distributions through "
+        "the coefficient of variation; formulas checked against 10,000-run Monte Carlo simulation, not data.",
+    ),
+    Reference(
+        "penman2000",
+        "standards",
+        "Penman, J., Kruger, D., Galbally, I., Hiraishi, T., Nyenzi, B., Emmanuel, S., Buendia, L., "
+        "Hoppaus, R., Martinsen, T., Meijer, J., Miwa, K., & Tanabe, K.",
+        "2000",
+        "Good practice guidance and uncertainty management in national greenhouse gas inventories",
+        "IPCC National Greenhouse Gas Inventories Programme (publisher details not confirmed)",
+        "metadata_verified",
+        note="Title and year (accepted by the IPCC Plenary in May 2000) confirmed on the IPCC NGGIP page and "
+        "editors on OpenAlex on 2026-11-09; publisher and city not confirmed. Chapter 6 read in the "
+        "original: Equation 6.3 (Rule A) is the root-sum-square rule for a sum, valid for uncorrelated "
+        "errors with a standard deviation below about 30% of the mean; Tier 2 is Monte Carlo simulation.",
+    ),
+    Reference(
+        "goldar2025",
+        "supporting",
+        "Goldar, B., & Majumder, P.",
+        "2025",
+        "Spatial heterogeneity in carbon emissions intensity and the role of foreign direct investment: "
+        "evidence from India's organized sector manufacturing plants",
+        "Climate Change Economics, 16(3)",
+        "metadata_verified",
+        doi="10.1142/s2010007825500095",
+        note="Metadata and abstract confirmed against Crossref on 2026-11-09: plant-level ASI data for "
+        "2014-15 to 2018-19 are used to estimate plant CO2 emission intensities. Full text not read.",
+    ),
+    Reference(
+        "rentschler2026",
+        "supporting",
+        "Rentschler, M., Schutzbach, M., Pinzon, A., Diehl, L., Miehe, R., & Sauer, A.",
+        "2026",
+        "Organizational data readiness for corporate carbon footprint calculation: current state and "
+        "development pathways",
+        "Cleaner Environmental Systems, 22, 100501",
+        "metadata_verified",
+        doi="10.1016/j.cesys.2026.100501",
+        note="Metadata confirmed against Crossref and the abstract read on OpenAlex on 2026-11-09: the "
+        "reliability of corporate carbon footprints is often limited by incomplete or insufficiently "
+        "specific data. Full text not read.",
+    ),
+    Reference(
         "halat2026",
         "supporting",
         "Halat, K., Childe, S., Golding, N., & Summerscales, J.",
@@ -234,6 +304,167 @@ REFERENCES: Final[tuple[Reference, ...]] = (
         ref_id="S11",
         note="The reference document gives 'Childe et al.'; Crossref lists Halat as first author "
         "(V-14). Only the abstract was read.",
+    ),
+    # ---- added for the paper's Section II on 2026-11-09 (docs/LITERATURE_MATRIX.md) ------------
+    Reference(
+        "ryan2018",
+        "supporting",
+        "Ryan, N.",
+        "2018",
+        "Energy productivity and energy demand: experimental evidence from Indian manufacturing plants",
+        "NBER Working Paper 24619",
+        "metadata_verified",
+        doi="10.3386/w24619",
+        note="Abstract read on the NBER page on 2026-11-09: a field experiment offering energy consulting to "
+        "energy-intensive Indian plants. Full text not read.",
+    ),
+    Reference(
+        "duflo2013",
+        "supporting",
+        "Duflo, E., Greenstone, M., Pande, R., & Ryan, N.",
+        "2013",
+        "Truth-telling by third-party auditors and the response of polluting firms: experimental evidence "
+        "from India",
+        "The Quarterly Journal of Economics, 128(4), 1499-1545",
+        "metadata_verified",
+        doi="10.1093/qje/qjt024",
+        note="Abstract read on 2026-11-09: auditors paid by the plants reported emissions just below the "
+        "standard although true emissions were typically higher. Full text not read.",
+    ),
+    Reference(
+        "gibson2005",
+        "supporting",
+        "Gibson, J., & Rozelle, S.",
+        "2005",
+        "Prices and unit values in poverty measurement and tax reform analysis",
+        "The World Bank Economic Review, 19(1), 69-97",
+        "metadata_verified",
+        doi="10.1093/wber/lhi002",
+        note="Abstract read on 2026-11-09: unit values used as price proxies give substantial biases. "
+        "Full text not read.",
+    ),
+    Reference(
+        "oh2024",
+        "supporting",
+        "Oh, J., & Min, D.",
+        "2024",
+        "Prediction of energy consumption for manufacturing small and medium-sized enterprises (SMEs) "
+        "considering industry characteristics",
+        "Energy, 300, 131621",
+        "unverified",
+        doi="10.1016/j.energy.2024.131621",
+        note="Metadata confirmed on 2026-11-09; no abstract is public in the indexes tried. "
+        "Cited by title only.",
+    ),
+    Reference(
+        "andersson2018",
+        "supporting",
+        "Andersson, E., Arfwidsson, O., & Thollander, P.",
+        "2018",
+        "Benchmarking energy performance of industrial small and medium-sized enterprises using an energy "
+        "efficiency index: results based on an energy audit policy program",
+        "Journal of Cleaner Production, 182, 883-895",
+        "unverified",
+        doi="10.1016/j.jclepro.2018.02.027",
+        note="Metadata confirmed on 2026-11-09; the repository record could not be read. "
+        "Cited by title only.",
+    ),
+    Reference(
+        "hou2018",
+        "supporting",
+        "Hou, P., Cai, J., Qu, S., & Xu, M.",
+        "2018",
+        "Estimating missing unit process data in life cycle assessment using a similarity-based approach",
+        "Environmental Science & Technology, 52(9), 5259-5267",
+        "metadata_verified",
+        doi="10.1021/acs.est.7b05366",
+        note="Abstract read on 2026-11-09: estimates checked against withheld ecoinvent values; accuracy "
+        "falls as more data are missing. Full text not read.",
+    ),
+    Reference(
+        "zhao2021",
+        "supporting",
+        "Zhao, B., Shuai, C., Hou, P., Qu, S., & Xu, M.",
+        "2021",
+        "Estimation of unit process data for life cycle assessment using a decision tree-based approach",
+        "Environmental Science & Technology, 55(12), 8439-8446",
+        "metadata_verified",
+        doi="10.1021/acs.est.0c07484",
+        note="Abstract read on 2026-11-09. Full text not read.",
+    ),
+    Reference(
+        "nguyen2021",
+        "supporting",
+        "Nguyen, Q., Diaz-Rainey, I., & Kuruppuarachchi, D.",
+        "2021",
+        "Predicting corporate carbon footprints for climate finance risk analyses: a machine learning "
+        "approach",
+        "Energy Economics, 95, 105129",
+        "unverified",
+        doi="10.1016/j.eneco.2021.105129",
+        note="Metadata confirmed on 2026-11-09; no abstract is public in the indexes tried. "
+        "Cited by title only.",
+    ),
+    Reference(
+        "weidema1998",
+        "supporting",
+        "Weidema, B. P.",
+        "1998",
+        "Multi-user test of the data quality matrix for product life cycle inventory data",
+        "The International Journal of Life Cycle Assessment, 3(5), 259-265",
+        "metadata_verified",
+        doi="10.1007/BF02979832",
+        note="Metadata confirmed on 2026-11-09; described through Ciroth et al. (2016), which says "
+        "ecoinvent 3 largely reverts to this revised matrix. Not read itself.",
+    ),
+    Reference(
+        "muller2016b",
+        "supporting",
+        "Muller, S., Lesage, P., & Samson, R.",
+        "2016",
+        "Giving a scientific basis for uncertainty factors used in global life cycle inventory databases: an "
+        "algorithm to update factors using new information",
+        "The International Journal of Life Cycle Assessment, 21(8), 1185-1196",
+        "unverified",
+        doi="10.1007/s11367-016-1098-5",
+        note="Metadata confirmed on 2026-11-09; no abstract is public in the indexes tried. "
+        "Cited by title only.",
+    ),
+    Reference(
+        "lloyd2007",
+        "methods",
+        "Lloyd, S. M., & Ries, R.",
+        "2007",
+        "Characterizing, propagating, and analyzing uncertainty in life-cycle assessment: a survey of "
+        "quantitative approaches",
+        "Journal of Industrial Ecology, 11(1), 161-179",
+        "metadata_verified",
+        doi="10.1162/jiec.2007.1136",
+        note="Abstract read on Crossref on 2026-11-09. Full text not read.",
+    ),
+    Reference(
+        "klaassen2021",
+        "supporting",
+        "Klaassen, L., & Stoll, C.",
+        "2021",
+        "Harmonizing corporate carbon footprints",
+        "Nature Communications, 12 (article number not confirmed)",
+        "metadata_verified",
+        doi="10.1038/s41467-021-26349-x",
+        note="Abstract read on OpenAlex on 2026-11-09: in a tech-sector case study, corporate reports omit "
+        "half of total emissions. Full text not read.",
+    ),
+    Reference(
+        "busch2022",
+        "supporting",
+        "Busch, T., Johnson, M., & Pioch, T.",
+        "2022",
+        "Corporate carbon performance data: quo vadis?",
+        "Journal of Industrial Ecology, 26(1), 350-363",
+        "metadata_verified",
+        doi="10.1111/jiec.13008",
+        note="Abstract read on Crossref on 2026-11-09: third-party estimates are less consistent than data "
+        "from corporate reports, and Scope 3 is the least consistent. Full text not read.",
     ),
     Reference(
         "digital_reporting",
@@ -458,8 +689,21 @@ REFERENCES: Final[tuple[Reference, ...]] = (
         "Scandinavian Journal of Statistics, 6(2), 65-70",
         "unverified",
         url="https://www.jstor.org/stable/4615733",
-        note="Used for the correction across H1-H5. Metadata was written from memory and a Crossref "
-        "search on 2026-10-26 did not return it; check before citing.",
+        note="Used for the correction across H1-H5. Crossref does not list it. On 2026-11-09 the fields "
+        "matched a secondary listing (Wikipedia, with JSTOR 4615733 and MR 0538597); JSTOR itself could not "
+        "be read, so it stays unverified against the publisher.",
+    ),
+    Reference(
+        "field2007",
+        "methods",
+        "Field, C. A., & Welsh, A. H.",
+        "2007",
+        "Bootstrapping clustered data",
+        "Journal of the Royal Statistical Society Series B: Statistical Methodology, 69(3), 369-390",
+        "metadata_verified",
+        doi="10.1111/j.1467-9868.2007.00593.x",
+        note="Metadata and abstract confirmed against Crossref on 2026-11-09. Cited in the paper for the "
+        "cluster bootstrap (resampling whole clusters, here states).",
     ),
     # ---- project documents -----------------------------------------------------------------
     Reference(

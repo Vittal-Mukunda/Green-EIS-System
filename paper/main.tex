@@ -1,0 +1,611 @@
+%% IEEE conference paper, built on IEEEtran.cls v1.8b (bare_conf.tex layout).
+%% Open-item markers are written as "TODO" in comments; search for them before submission.
+%% Every number in this file is traced to a result file in outputs/ (see docs/PAPER_DRAFT.md and the
+%% RESULTS_*.md files). Change a number only together with its source.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+
+\title{Trusting Guessed Numbers: Calibrating Data-Provenance Labels in an Emissions Information System, with
+Evidence from Small Registered Factories in India}
+
+% TODO: confirm the department, and confirm the three teammates' e-mail addresses (built from the same pattern as the first).
+\author{%
+\IEEEauthorblockN{Vittal Mukunda}
+\IEEEauthorblockA{\textit{Dept. of Industrial Engineering and Management}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+vittalmukunda.im24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Vel Varadan}
+\IEEEauthorblockA{\textit{Dept. of Industrial Engineering and Management}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+velvaradan.im24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Srujan N}
+\IEEEauthorblockA{\textit{Dept. of Industrial Engineering and Management}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+srujann.im24@rvce.edu.in}
+\and
+\IEEEauthorblockN{Lavanya LB}
+\IEEEauthorblockA{\textit{Dept. of Industrial Engineering and Management}\\
+\textit{RV College of Engineering}\\
+Bengaluru, India\\
+lavanyalb.im24@rvce.edu.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Emission-accounting systems for small manufacturers store numbers of uneven quality: metered, derived from a bill,
+or filled in with a typical value. A common design labels each input measured, estimated or default and attaches an
+assumed uncertainty range to each label. We describe a provenance-aware design and test its ranges on three rounds
+of India's Annual Survey of Industries (2022--23 to 2024--25), using about 24{,}000 registered factories of at most
+50 persons per round as a stand-in for small units. For each reported electricity, coal and gas quantity we rebuild
+the number as a unit without that record would: spend over a local price (estimated) or a sector median scaled by
+headcount (default). Estimated values err by a median of 6\% for electricity and 17--19\% for coal and LPG, defaults
+by 74--89\%. The placeholder ranges ($\pm5\%$, $\pm25\%$, $\pm50\%$) contained the footprint from reported
+quantities in 78\% of simulated cases against a nominal 90\%. Per-fuel 90\% ranges fitted on one round covered
+88--91\% of records in both other rounds, though state-level bootstrap intervals for coal and estimated LPG extend
+below 85\%. The largest source stayed largest in 96--97\% of multi-input factories from bills alone. Electricity
+rates are unusually uniform, so electricity errors may be understated. Results concern reported quantities in small
+registered factories; informal units, metered data and liquid fuels remain untested.
+\end{abstract}
+
+\begin{IEEEkeywords}
+carbon accounting, data quality, data provenance, uncertainty, small manufacturers, enterprise information
+systems, India
+\end{IEEEkeywords}
+
+\section{Introduction}
+Emissions from India's small and informal manufacturing are known only roughly. Two national studies built from
+different inputs, one from fuel supply \cite{cstep2018} and one from survey-based labour inputs \cite{ceew2018},
+put informal-sector emissions at about 110 and 105 million tonnes of CO$_2$e for 2015--16, but estimates for single
+fuels diverge widely: the comparison in \cite{ceew2018} sets its own figure of 26 million tonnes of brick-kiln coal
+against 35 to 69 million tonnes in three earlier estimates it cites. Both name the same missing element,
+validated firm-level fuel data, and a recent audit of 66 MSME units kept its unit data confidential
+\cite{cstep2024}.
+
+An information system that lets a small unit record its own energy data will therefore hold inputs of mixed quality.
+A natural design makes the \emph{provenance} of every number a first-class attribute (measured, estimated from other
+quantities, or a default), carries a larger uncertainty for weaker classes, and tells the user how far to believe
+the footprint. Data-quality indicators of this kind have a long history in life-cycle assessment
+\cite{weidema1996}, and the uncertainty factors attached to their scores have been derived from data
+\cite{ciroth2016}. What we could not find is a test, for the fuel and electricity inputs of small manufacturers in
+India, of how far such labels predict realised error. The ranges in our own prototype ($\pm5\%$, $\pm25\%$ and
+$\pm50\%$ for measured, estimated and default inputs) were design choices. This paper tests them.
+
+\textbf{Research question.} For small Indian manufacturing units, how well do data-provenance labels predict the
+error of a unit's calculated emissions and the stability of its hotspot ranking, what ranges should the labels
+carry, and which input's data should be improved first?
+
+\textbf{Scope.} Unit-level fuel data for informal units are not available to us. We use returns of the Annual Survey
+of Industries (ASI), which covers \emph{registered} factories, restricted to those with at most 50 persons, as a
+stand-in for the formal edge of the small-unit population. All results concern these small registered factories;
+we make no claim about informal units.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A provenance-aware information-system design in which every recorded input carries a data class and the
+footprint carries a trust index and a range derived from the classes (Section~\ref{sec:design}).
+\item Per-fuel empirical error ranges for two cheap gap-filling rules, fitted on one survey round and tested on two
+others, showing that class-level placeholder ranges are miscalibrated (Sections~\ref{sec:related}
+and~\ref{sec:results}).
+\item Design implications from a pre-specified analysis repeated without change on three rounds
+(Sections~\ref{sec:method} and~\ref{sec:discussion}).
+\end{enumerate}
+
+\section{Background and Related Work}\label{sec:related}
+%% Literature matrix with the verification level of every source: docs/LITERATURE_MATRIX.md.
+\subsection{Industrial energy data and emissions estimates}
+National estimates are built top-down, from fuel supply \cite{cstep2018} or survey-based labour inputs
+\cite{ceew2018}, and give no factory-level figure that can be checked. Factory-level evidence comes from audits,
+which are costly and selective. CSTEP's study \cite{cstep2024} had BEE-certified auditors with measuring instruments
+audit 66 units in seven clusters but published modelled cluster scenarios and one representative unit per cluster,
+and lists ``deficiencies in monitoring of fuel and energy usage'' among the barriers. Energy consulting has been
+offered to energy-intensive Indian plants in a field experiment \cite{ryan2018}, and third-party environmental
+auditors paid by the plants they audited reported emissions just below the standard when true emissions were
+typically higher \cite{duflo2013}: an audited figure is not automatically a reference. Plant-level ASI returns, our
+data, have been used to estimate plant CO$_2$ intensity \cite{goldar2025}. Elsewhere, footprint reliability is often
+limited by incomplete or insufficiently specific data \cite{rentschler2026}, and manufacturing SMEs relying on
+estimation for Scope~3 could still identify hotspots \cite{halat2026}.
+
+\subsection{Estimating missing industrial energy data}
+A unit without a record falls back on one of two kinds of rule. The first recovers a quantity from spend and a
+price. Survey economics uses the identity the other way round, taking unit values (spend over quantity) as prices,
+and an experiment found them substantially biased against market prices \cite{gibson2005}; our \emph{estimated}
+rule, spend over the median unit value of other factories in the state, inherits this weakness wherever prices or
+qualities differ within a state. The second fills the gap from similar units with a benchmark or an intensity scaled
+by size, as in predictions of SME energy use from industry characteristics \cite{oh2024}. In life-cycle assessment
+(LCA), missing process data estimated from similar processes or known flows have been checked against withheld
+values, with accuracy falling as more data are missing \cite{hou2018,zhao2021}. Our \emph{default} rule, a
+leave-one-out sector median of quantity per person times persons, is the simplest member of this family. Neither
+rule is new; their errors, fuel by fuel, in small Indian factories, and the range a system should attach to each,
+are not established.
+
+\subsection{Data quality and uncertainty calibration}
+Weidema and Wesn{\ae}s \cite{weidema1996} introduced data-quality indicators for life-cycle inventories, the origin
+of the pedigree matrix. In ecoinvent each exchange has a basic uncertainty, and five indicators (reliability,
+completeness, and temporal, geographical and technological correlation) each add a factor for their score, combined
+through the geometric standard deviation (GSD) of a lognormal distribution \cite{ciroth2016,muller2016}. Ciroth
+et al.\ \cite{ciroth2016} replaced expert-judged factors with empirical ones: they grouped data sets from emission
+registers, transport statistics and models and a German life-cycle database by score, and took each group's GSD,
+which does not depend on units, relative to the best group's. The factors are modest (at most 2.80); for a
+non-qualified estimate the candidate exceeded 50 and was dropped, and the authors call the factors generic defaults,
+with case-specific analysis preferable. Muller et al.\ \cite{muller2016} extended the approach to the other
+distributions of ecoinvent v3 through the coefficient of variation and checked the formulas against Monte Carlo
+simulation. To combine uncertainties, the IPCC gives a root-sum-square rule for sums, valid for uncorrelated errors
+with a standard deviation below about 30\% of the mean, and Monte Carlo simulation otherwise \cite{ipcc2000}. In
+corporate accounting the problem appears as inconsistency, not as calibrated ranges: reports omitted about half of
+emissions in one sector \cite{klaassen2021}, and third-party estimates are less consistent than reported data
+\cite{busch2022}.
+% Ciroth et al. and Muller et al. were read in full on 2026-11-09 (PDFs supplied by the owner). Sources cut for
+% length on the same day are kept in docs/LITERATURE_MATRIX.md.
+
+\subsection{Research gap and contribution}
+Table~\ref{tab:lit} sets the streams side by side; none tells a system how wide a range to attach to a guessed
+input. The closest precedent is \cite{ciroth2016}, whose idea of setting quality-based uncertainty from data we
+share. We differ in three ways. We measure error, not spread: each proxy is compared with the same factory's
+reported quantity. We fit distribution-free 5th and 95th percentiles instead of a lognormal; our heavy-tailed
+default errors resemble the case for which \cite{ciroth2016} could not set a factor. And we test the ranges for
+coverage in other rounds, which \cite{ciroth2016} does not report and the Monte Carlo check in \cite{muller2016}, a
+test of formulas, does not address. Fitting per fuel and class follows their advice to prefer case-specific
+analysis. We found no study that does this for the fuel and electricity inputs of small Indian factories; our search
+(about 35 queries on Crossref, OpenAlex, CORE and Semantic Scholar, November 2026) is not a systematic review.
+
+\begin{table}[!t]
+\caption{Research Streams and What Remains Open for This Study}
+\label{tab:lit}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.05cm}|>{\raggedright\arraybackslash}p{2.75cm}|>{\raggedright\arraybackslash}p{2.9cm}|}
+\hline
+Stream & Provides & Open here\\
+\hline
+National estimates \cite{cstep2018,ceew2018} & Sector emissions & No checkable factory data\\
+\hline
+Audits \cite{cstep2024,ryan2018,duflo2013} & Measured data for chosen plants & Costly, selective, can be biased\\
+\hline
+Gap-filling rules \cite{gibson2005,oh2024,hou2018,zhao2021} & Ways to estimate a missing quantity & Their error per
+fuel in small Indian factories\\
+\hline
+Labels and uncertainty \cite{weidema1996,ciroth2016,muller2016,ipcc2000} & Scores, data-based factors,
+propagation rules & Whether ranges match realised error out of sample\\
+\hline
+Corporate accounting \cite{rentschler2026,halat2026,klaassen2021,busch2022} & Firm data incomplete or
+inconsistent & Ranges for a guessed input\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Provenance-Aware System Design}\label{sec:design}
+\subsection{Data model and pipeline}
+The prototype, GreenEIS, is a web application through which a unit enters monthly energy, fuel and cost data
+(Fig.~\ref{fig:arch}). Every factor in its library is stored with value, unit, source label and year, and the
+library refuses a factor without them; units are explicit everywhere because a published factor table we use prints
+kg/TJ values under a kt/TJ heading. Fuel factors and the 100-year global warming potentials (28 for CH$_4$, 265 for
+N$_2$O) follow \cite{cstep2018}; electricity uses the CEA all-India weighted-average grid factor for 2023--24,
+0.727~tCO$_2$/MWh \cite{cea2024}, for all three rounds. Each input record is a quantity, a unit and a \emph{data class}
+$c\in\{$measured, estimated, default$\}$. A decimal-arithmetic engine converts activities to energy, CO$_2$, CH$_4$,
+N$_2$O and CO$_2$e, with flags for assumptions such as an assumed fuel density.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rectangle, minimum width=3.7cm, minimum height=0.7cm, align=center, font=\footnotesize},
+  >={Stealth[length=2mm]}, node distance=0.45cm]
+  \node[box] (a) {Input records: quantity, unit, \textbf{data class}\\(meter, bill, typical value)};
+  \node[box, below=of a] (b) {Factor library (value, unit, source, year)\\+ decimal engine $\rightarrow$ tCO$_2$e per input};
+  \node[box, below=of b] (c) {Footprint with \textbf{trust index} $T$ and \textbf{range} $U$\\derived from the classes};
+  \node[box, below=of c] (d) {Hotspots and cost link, what-if, recommendations,\\one-page report with a standing method note};
+  \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+\end{tikzpicture}
+\caption{Pipeline of the prototype. The data class travels with every number to the final report.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Trust index and range}
+With $E_i$ the emissions of input $i$, $E=\sum_i E_i$, $s_c$ a score and $u_c$ a relative range for class $c$, the
+footprint carries
+\begin{align}
+T &= \frac{1}{E}\sum_i E_i\, s_{c(i)}, \label{eq:T}\\
+U &= \frac{1}{E}\sqrt{\sum_i \bigl(E_i\, u_{c(i)}\bigr)^2}, \label{eq:U}
+\end{align}
+and is reported as $E(1\pm U)$. The prototype's scores $(1.0, 0.6, 0.3)$ and ranges $(5\%, 25\%, 50\%)$ for
+measured, estimated and default inputs are uncalibrated design choices. Eq.~(\ref{eq:U}) is the IPCC's simple
+error-propagation rule for a sum (Tier~1, Eq.~6.3 in \cite{ipcc2000}), which assumes uncorrelated errors with a
+standard deviation below about 30\% of the mean. Neither holds well here: one price can feed several inputs, and
+Section~\ref{sec:results} shows default errors to be large and skewed. The system estimates; it does not certify.
+
+\subsection{Supporting modules and verification}
+Hotspots use a Pareto view and a rupee cost link; a what-if module changes activity, switches fuel or shifts
+electricity and reports abatement cost; a rule library gives recommendations with sources and cautions. These
+modules are not evaluated here, and no user study has been run. The engine is tested against hand-calculated
+values, including a four-input worked example (38.97~tCO$_2$e, trust index 0.72, range $\pm12.9\%$). Recomputing
+the 56 cells (seven fuels, eight years) of a published CSTEP emissions table \cite{cstep2018} from the report's own
+quantities and factors reproduces 43 (within 1\% or one unit of the last printed digit); 13 (furnace oil from 2012--13, naphtha in all years, LPG in
+2015--16) differ and are flagged for follow-up, not corrected.
+
+\section{Data and Method}\label{sec:method}
+\subsection{Data}
+We use ASI unit-level returns for 2022--23, 2023--24 and 2024--25 from MoSPI's National Data Archive \cite{asi}.
+% TODO: confirm the terms under which each round was obtained (VERIFY V-18, V-44, V-48) and add any citation or
+% disclaimer text the archive requires, here and in the Acknowledgment.
+The population is factories with status ``open'' and at most 50 persons in total (Table~\ref{tab:sample}); survey
+multipliers are ignored, so figures describe the factories in the files, not the population they represent. The
+return gives quantity and purchase value for three fixed lines only: purchased electricity (kWh), coal (tonnes) and
+gas (kg). Petrol, diesel, furnace oil and other fuels, including firewood, carry no usable quantity. The coal line
+includes coke and charcoal and the gas line includes biogas; we read gas as LPG, with natural gas as a declared
+sensitivity run. \textbf{The reference quantity is what the factory reported, not a metered value.}
+
+\begin{table}[!t]
+\caption{Sample by Survey Round (Open Factories, At Most 50 Persons)}
+\label{tab:sample}
+\centering
+\footnotesize
+\begin{tabular}{|l|r|r|r|}
+\hline
+& 2022--23 & 2023--24 & 2024--25\\
+\hline
+Small factories & 24,350 & 24,517 & 24,866\\
+With $\geq1$ usable input & 23,979 & 24,154 & 24,479\\
+With $\geq2$ usable inputs & 2,438 & 2,442 & 2,257\\
+Records: electricity & 23,928 & 24,107 & 24,431\\
+Records: coal & 1,036 & 978 & 895\\
+Records: gas (as LPG) & 1,544 & 1,579 & 1,461\\
+States (bootstrap clusters) & 35 & 36 & 36\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Proxies and profiles}
+For each factory and input we rebuild the quantity as a unit without that record would, using two rules fixed
+before any run. \emph{Estimated:} spend divided by the median value per unit of the other factories in the same
+state and fuel line. \emph{Default:} the median quantity per person of the other factories in the same two-digit
+industry division and fuel line, times the factory's own persons. Both medians leave the factory out and need at
+least four others, so the error is a prediction error. With $q$ the reference and $\tilde q$ the proxy, the
+realised error is $\varepsilon=(\tilde q-q)/q$ and the ratio is $r=q/\tilde q$. Four simulated profiles describe
+what a unit records: \emph{bills only} (electricity measured, fuels estimated), \emph{invoices main} (electricity
+and the largest fuel measured, other fuels estimated), \emph{random mix} (each input measured, estimated or default
+with probabilities 0.4, 0.4 and 0.2) and \emph{minimal} (all default). These are assumptions about behaviour, not
+observations of owners. We read each placeholder $\pm u$ as a nominal 90\% interval, a design decision; read as one
+standard deviation, its nominal level would be about 68\%.
+
+\subsection{Hypotheses and inference}
+Five hypotheses were declared, each with a falsification condition, before the first run (Table~\ref{tab:hyp}):
+H1, default errors exceed estimated errors; H2, the placeholder ranges are miscalibrated; H3, the trust index tracks
+the realised total error (Spearman's $\rho$); H4, the largest source usually stays the largest under bills only, less so when its lead
+over the second is under ten percentage points; H5, upgrading the largest source's input to measured first cuts the
+total error more than upgrading the lowest-trust or a random input. Intervals are percentile intervals from a
+cluster bootstrap that resamples states, the groups within which prices are shared (1,000 draws, fixed seed)
+\cite{efron1979,field2007}. A hypothesis's bootstrap $p$-value is $(b+1)/(B+1)$, where $b$ of the $B$ replicates
+meet its falsification condition; the five are Holm-adjusted \cite{holm1979}.
+
+\subsection{Calibration transfer}
+For each fuel and class, the 5th and 95th percentiles of $r$ in 2023--24 give a nominal 90\% interval
+$[r_{05},r_{95}]\cdot\tilde q$. We apply it unchanged to 2022--23 and 2024--25 and report coverage, next to the
+coverage of the placeholder interval $\tilde q(1\pm u)$. A cell with at least 100 test records counts as
+transferred when its coverage lies within 85--95\%. For interval estimates, states are resampled in both the fitting
+and the test round, and the range is refitted in each draw.
+
+\subsection{Pre-specification and supporting analyses}
+Settings, thresholds and sensitivity runs were logged with dates before each round was run; the 2022--23 and
+2024--25 rounds repeat the 2023--24 analysis without change, and no threshold, proxy rule or profile was changed
+after results were seen. Four supporting analyses were declared before they ran, though after the three main runs:
+bootstrap intervals for coverage; sensitivity to the placeholder scores and ranges; descriptive diagnostics on how
+survey scrutiny could have edited rates; and default proxies scaled by output value or fixed assets instead of
+headcount. A fifth, the multi-input check of H3 in Table~\ref{tab:hyp}, is exploratory.
+
+\section{Results}\label{sec:results}
+\subsection{Proxy errors by fuel}
+Spend over a state price estimates electricity well and coal and LPG moderately; a sector median scaled by headcount
+is poor for every fuel and has a heavy right tail (Table~\ref{tab:errors}). The other two rounds differ from
+2024--25 by at most 3 points at the median: estimated 5.7--5.9\% for electricity, 17--18\% for coal and 18--19\% for
+LPG; default 74\%, 77--80\% and 87--89\%. About 90\% of the records are electricity, so pooled figures (median 6\%
+estimated, 74--75\% default) mostly describe electricity, and per-fuel figures should be quoted.
+
+\begin{table}[!t]
+\caption{Absolute Relative Error of the Two Proxies Against the Reported Quantity, 2024--25}
+\label{tab:errors}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+& & \multicolumn{2}{c|}{Estimated} & \multicolumn{2}{c|}{Default}\\
+Input & Records & median & 90th pct & median & 90th pct\\
+\hline
+Electricity & 24,431 & 5.8\% & 18.5\% & 73.6\% & 574\%\\
+Coal & 895 & 17.3\% & 66.3\% & 77.4\% & 917\%\\
+LPG & 1,461 & 18.8\% & 59.7\% & 86.7\% & 1,592\%\\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize A proxy needs at least four other factories in its group; up to 25 records per line lack one.
+\end{table}
+
+\subsection{The five hypotheses across rounds}
+Each hypothesis met its pre-specified criterion in every round (Table~\ref{tab:hyp}) and in the two declared
+sensitivity runs (gas read as natural gas; at most 100 persons). Holm-adjusted $p$-values were 0.005 in every main
+run, the smallest value that 1,000 draws and five tests allow, so they carry no information on strength; we report
+effect sizes and intervals instead. The largest adjusted value in any sensitivity run was 0.017 (H5, 2022--23, at
+most 100 persons).
+
+\begin{table*}[!t]
+\caption{Pre-Specified Hypotheses: Results by Round (Main Run) and Falsification Conditions}
+\label{tab:hyp}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|c|l|c|c|c|l|}
+\hline
+& Statistic & 2022--23 & 2023--24 & 2024--25 & Falsified if, in a replicate\\
+\hline
+H1 & Median $|\varepsilon|$, est. / def. (\%) & 6.2 / 75.1 & 6.2 / 74.8 & 5.9 / 74.4
+   & median of $|\varepsilon_{\mathrm{def}}|-|\varepsilon_{\mathrm{est}}|\le0$\\
+   & Median paired difference [95\% CI] & 0.66 [0.64, 0.69] & 0.66 [0.64, 0.68] & 0.65 [0.64, 0.67] & \\
+\hline
+H2 & 90th percentile of $|\varepsilon|$, est. / def. (\%) & 21 / 593 & 22 / 599 & 22 / 617
+   & both within a factor 1.5 of $u$,\\
+   & Coverage of nominal 90\% interval (\%) & 78.2 & 78.1 & 78.3 & and coverage within 80--95\%\\
+\hline
+H3 & $\rho(T,|\varepsilon_{\mathrm{total}}|)$, pooled / random mix & $-0.97$ / $-0.92$
+   & $-0.97$ / $-0.92$ & $-0.97$ / $-0.93$ & either $\rho\geq0$\\
+   & \emph{Exploratory}, $\geq2$ inputs: $\rho$ of $T$ / default share & $-0.77$ / 0.65
+   & $-0.79$ / 0.68 & $-0.81$ / 0.67 & (descriptive; random mix)\\
+\hline
+H4 & Top source kept, bills only (\%) [95\% CI] & 96.7 [95.7, 97.6] & 96.4 [95.4, 97.3] & 96.7 [95.8, 97.6]
+   & kept $<80\%$, or not lower\\
+   & Kept, lead $<10$ points / other (\%) & 76 / 98 & 57 / 98 & 67 / 98 & when the lead is under 10 points\\
+   & Factories, thin lead / all & 125 / 2,412 & 108 / 2,411 & 111 / 2,228 & \\
+\hline
+H5 & Mean reduction: largest / lowest-trust / random & 0.139/0.097/0.077 & 0.158/0.096/0.085
+   & 0.128/0.039/0.069 & margin over the better\\
+   & Margin [95\% CI] & 0.042 [0.015, 0.063] & 0.062 [0.010, 0.088] & 0.059 [0.030, 0.100] & alternative is $\le0$\\
+   & Factories (states) & 92 (18) & 67 (16) & 49 (13) & \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize $\varepsilon$: relative error of the proxy against the reported quantity; $T$: trust index. H5: mean
+fall in the absolute relative error of the total after one input is upgraded to measured, starting from bills only
+(0.10 = ten percentage points).
+\end{table*}
+
+\textbf{H1, H2.} Default values have a 90th-percentile error of 593--617\% against an assumed 50\%, and the nominal
+90\% interval contained the footprint in 78\% of cases: 97--98\% under bills only, 83\% under random mix and 32\%
+when every input is a default.
+
+\textbf{H3.} The pre-specified correlations are mostly structural, since nine in ten factories have a single input
+whose error is fixed by its class. Among the 2,241--2,422 multi-input factories per round, within random mix, the
+index correlates $-0.77$ to $-0.81$ with the error, against 0.65 to 0.68 for the share of emissions from default
+inputs; the bootstrap intervals of the absolute values do not overlap (2022--23: 0.75--0.80 against 0.63--0.68).
+The index thus adds information beyond that share, but this check is exploratory.
+
+\textbf{H4.} The largest source stays largest in 96--97\% of multi-input factories under bills only, but in only
+57--76\% of the 108--125 per round whose lead is under ten points (binomial margins about $\pm7$ to $\pm9$ points).
+
+\textbf{H5.} Largest-first won in every round, but on 49--92 factories. From bills only the candidates are coal and
+gas, both estimated, so ``lowest trust first'' is a random tie-break: the test in effect compares largest-first with
+a random choice. We treat it as suggestive.
+
+\subsection{Do per-fuel ranges transfer?}
+Applied unchanged to the other rounds, the ranges fitted on 2023--24 (Table~\ref{tab:cal}) had point coverage within
+85--95\% in all six cells (89--91\% in 2022--23, 88--90\% in 2024--25); the placeholder intervals covered 22--65\%,
+except estimated electricity (95\%). Cluster-bootstrap intervals are far wider than record-level ones (about 7 points
+against under 1 for estimated electricity): electricity and default cells stay inside the band in 92--100\% of
+draws, estimated coal and LPG in only 80--96\%, and the coal cells rest on 21--28 states. The fitted upper ends for
+estimated coal and LPG (1.92, 2.05) sit below each test round's own 95th percentile (2.11--2.31).
+
+\begin{table}[!t]
+\caption{Per-Fuel 90\% Ranges Fitted on 2023--24 and Their Coverage in the Other Rounds}
+\label{tab:cal}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Input, class & $[r_{05},r_{95}]$ & 2022--23 & 2024--25 & Plc.\\
+\hline
+Elec., est. & 0.82--1.18 & 90.6 (86.8--93.9) & 89.6 (85.1--92.9) & 95 / 95\\
+Elec., def. & 0.07--10.1 & 90.3 (88.8--91.4) & 90.1 (88.6--91.3) & 32 / 32\\
+Coal, est. & 0.55--1.92 & 90.4 (81.8--95.3) & 87.9 (80.1--92.9) & 63 / 63\\
+Coal, def. & 0.05--12.8 & 90.0 (84.3--95.1) & 89.4 (83.3--93.3) & 27 / 30\\
+LPG, est. & 0.59--2.05 & 89.3 (81.7--94.2) & 90.1 (84.5--93.0) & 65 / 65\\
+LPG, def. & 0.03--21.3 & 89.2 (85.9--92.7) & 89.6 (86.9--92.6) & 22 / 23\\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize Coverage in \% with cluster-bootstrap 95\% interval. ``Plc.'' is the coverage of the placeholder
+interval ($\pm25\%$ estimated, $\pm50\%$ default) in 2022--23 / 2024--25. Test records: electricity
+23,928--24,431; coal 870--1,025; LPG 1,451--1,529.
+\end{table}
+
+\subsection{Robustness}
+\textbf{Scores and ranges.} Rerunning with other trust scores (1.0/0.8/0.5 and 1.0/0.4/0.1) leaves H2, H4 and H5
+unchanged, since they depend on the scores only through their order, and moves the H3 correlations by at most 0.01.
+H2 depends strongly on the ranges: pooled coverage is 71\%, 78\%, 90\%, 92\% and 94--95\% when all placeholder ranges
+are multiplied by 0.5, 1, 2, 3 and 5. Doubling reaches 90\% on average but not in each profile: coverage is then
+99\% under bills only and 69--70\% when every input is a default (82\% even at five times). One multiplier fixes an
+average, not the structure.
+
+\textbf{Better defaults.} Scaling the default by output value or fixed assets instead of headcount does not rescue
+it: the median error stays 60--93\% for every scale, fuel and round. Under the rule fixed in advance, output's mean
+error was 0.907 of headcount's against a bar of 0.9, so headcount was kept.
+
+\textbf{Survey scrutiny.} Under the survey manual, scrutinising officers must justify unusual rates, and the rate is
+filled in automatically for electricity and coal. Only 0.4\% of electricity records have a rate outside half to twice their
+state's median, against 7--10\% for coal and LPG, and a median of 12--14\% of a state's electricity records share one
+identical rate. The flag we set in advance for standardised rates fired for electricity in all three rounds (and for
+coal in 2022--23). Regulated tariffs would look the same, so the files cannot separate tariff uniformity from
+editing. The fitted estimated ranges cover 0--4\% of the extreme records; if editing had removed a further 5\% or 10\%
+of records like them, coverage would fall from about 90\% to 84--86\% and 80--82\%. We therefore read the
+electricity errors as possibly understating the errors in unedited records.
+
+\section{Discussion: Design Implications}\label{sec:discussion}
+\begin{enumerate}
+\item \textbf{Ship per-fuel, per-class ranges, as multiplicative intervals.} Errors are asymmetric, with a heavy right
+tail for defaults, so a symmetric percentage misdescribes them. For 90\% of records the reported quantity lay within
+0.82 to 1.18 times a spend-based electricity estimate and within about 0.6 to 2.0 times a coal or LPG estimate; a
+headcount default is an order-of-magnitude prior only.
+\item \textbf{Combine the ranges by simulation.} Because the fitted ranges are asymmetric, the footprint range should
+come from sampling each input's fitted ratio distribution (Monte Carlo propagation, the IPCC's Tier~2, which allows
+any distribution and correlation structure \cite{ipcc2000}) rather than from Eq.~(\ref{eq:U}), and inputs priced from
+the same source should be sampled together. This replacement is proposed, not tested here.
+\item \textbf{Show how much of a footprint rests on defaults.} Coverage fell to 32\% when every input was a default.
+The interface should warn when defaults dominate.
+\item \textbf{Capture electricity bills first.} Spend-based electricity is the best-behaved estimate, and electricity
+gave about 83\% of the computed emissions of the 2023--24 sample. This advice is conditional on the scrutiny caveat
+above.
+\item \textbf{Flag thin leads.} The top source is rarely wrong unless two sources are close; the report should say
+when the lead is under ten points.
+\item \textbf{Do not oversell a priority rule.} Improving the largest source's data first looks best, but the evidence
+is weak (under 100 factories per round, against a random choice).
+\end{enumerate}
+
+\section{Threats to Validity and Limitations}
+\emph{Population:} ASI covers registered factories (the smallest have about 10 workers); informal units are untested
+and survey weights were ignored. \emph{Reference:} quantities are reported, not metered, and include reporting errors
+and scrutiny edits; the tails of real errors may be heavier. \emph{Proxies and profiles:} the ranges are properties of
+two proxy rules and of simulated behaviour. \emph{Independence:} the three rounds share a survey, rules and probably
+many factories (identifiers are anonymised per round), so agreement across rounds shows stability, not independent
+replication. \emph{Clusters:} the coal and LPG cells rest on 21--32 states, few for a cluster bootstrap.
+\emph{Coverage of fuels:} the coal line includes coke and charcoal, the gas line includes biogas, and liquid fuels and
+firewood are absent. \emph{Few inputs:} at most three per factory, and only 9--10\% have two or more, which limits
+H3 to H5. \emph{Scores:} the trust scores remain uncalibrated; we calibrate ranges, not scores. \emph{System:} the
+supporting modules and the interface were not tested with users, buyers or lenders. \emph{Literature:} the search
+was limited.
+
+\section{Conclusion}
+Labelling inputs as measured, estimated or default is a sensible way for an emissions information system to be honest
+about data quality, but the ranges attached to the labels need to be set per fuel and tested against data. On three
+rounds of returns from small registered factories in India, simple per-fuel ranges fitted on one round held in the
+round after and the round before, and the assumed ranges did not. The main open questions are whether they hold for
+informal units and metered data, and whether survey editing has made electricity look better than it is. Next steps
+are tests on audited or metered units, liquid fuels and firewood, a full comparison with pedigree-matrix
+calibration, and a usability study with unit owners and lenders.
+
+\section*{Acknowledgment}
+The Annual Survey of Industries unit-level data are from the Ministry of Statistics and Programme Implementation's
+National Data Archive. Only aggregate results are reported; unit-level data are not redistributed. Code, tests and
+aggregate result files are available from the authors.
+
+\begin{thebibliography}{99}
+\bibitem{cstep2018}
+M.~R. Ananthakumar and N.~Roshna, ``Greenhouse gas emissions from the informal sector in India,'' Center for Study
+of Science, Technology and Policy (CSTEP), Bengaluru, India, 2018.
+
+\bibitem{ceew2018}
+T.~Biswas, K.~Ganesan, and V.~Gupta, ``Greenhouse gases emission estimates for the informal manufacturing industry of
+India,'' Council on Energy, Environment and Water (CEEW), New Delhi, India, Issue Brief, May 2018.
+
+\bibitem{cstep2024}
+CSTEP, ``Scope for deep decarbonisation in the MSME manufacturing sector,'' Center for Study of Science, Technology
+and Policy, Bengaluru, India, Rep. CSTEP-RR-2024-03, Jun. 2024.
+
+\bibitem{weidema1996}
+B.~P. Weidema and M.~S. Wesn{\ae}s, ``Data quality management for life cycle inventories---An example of using data
+quality indicators,'' \emph{J. Cleaner Prod.}, vol.~4, no.~3--4, pp.~167--174, 1996, doi:
+10.1016/S0959-6526(96)00043-1.
+
+\bibitem{ciroth2016}
+A.~Ciroth, S.~Muller, B.~Weidema, and P.~Lesage, ``Empirically based uncertainty factors for the pedigree matrix in
+ecoinvent,'' \emph{Int. J. Life Cycle Assess.}, vol.~21, no.~9, pp.~1338--1348, 2016, doi:
+10.1007/s11367-013-0670-5.
+
+\bibitem{ryan2018}
+N.~Ryan, ``Energy productivity and energy demand: Experimental evidence from Indian manufacturing plants,'' National
+Bureau of Economic Research, Cambridge, MA, USA, Working Paper 24619, May 2018, doi: 10.3386/w24619.
+
+\bibitem{duflo2013}
+E.~Duflo, M.~Greenstone, R.~Pande, and N.~Ryan, ``Truth-telling by third-party auditors and the response of polluting
+firms: Experimental evidence from India,'' \emph{Quart. J. Econ.}, vol.~128, no.~4, pp.~1499--1545, 2013, doi:
+10.1093/qje/qjt024.
+
+\bibitem{goldar2025}
+B.~Goldar and P.~Majumder, ``Spatial heterogeneity in carbon emissions intensity and the role of foreign direct
+investment: Evidence from India's organized sector manufacturing plants,'' \emph{Climate Change Econ.}, vol.~16,
+no.~3, 2025, doi: 10.1142/S2010007825500095.
+
+\bibitem{rentschler2026}
+M.~Rentschler, M.~Schutzbach, A.~Pinzon, L.~Diehl, R.~Miehe, and A.~Sauer, ``Organizational data readiness for
+corporate carbon footprint calculation: Current state and development pathways,'' \emph{Cleaner Environ. Syst.},
+vol.~22, Art. no.~100501, 2026, doi: 10.1016/j.cesys.2026.100501.
+
+\bibitem{halat2026}
+K.~Halat, S.~Childe, N.~Golding, and J.~Summerscales, ``Scope 3 carbon emissions assessment for manufacturing SMEs,''
+\emph{Corp. Soc. Responsib. Environ. Manag.}, vol.~33, no.~5, pp.~6302--6321, 2026, doi: 10.1002/csr.70489.
+
+\bibitem{gibson2005}
+J.~Gibson and S.~Rozelle, ``Prices and unit values in poverty measurement and tax reform analysis,'' \emph{World
+Bank Econ. Rev.}, vol.~19, no.~1, pp.~69--97, 2005, doi: 10.1093/wber/lhi002.
+
+\bibitem{oh2024}
+J.~Oh and D.~Min, ``Prediction of energy consumption for manufacturing small and medium-sized enterprises (SMEs)
+considering industry characteristics,'' \emph{Energy}, vol.~300, Art. no.~131621, 2024, doi:
+10.1016/j.energy.2024.131621.
+
+\bibitem{hou2018}
+P.~Hou, J.~Cai, S.~Qu, and M.~Xu, ``Estimating missing unit process data in life cycle assessment using a
+similarity-based approach,'' \emph{Environ. Sci. Technol.}, vol.~52, no.~9, pp.~5259--5267, 2018, doi:
+10.1021/acs.est.7b05366.
+
+\bibitem{zhao2021}
+B.~Zhao, C.~Shuai, P.~Hou, S.~Qu, and M.~Xu, ``Estimation of unit process data for life cycle assessment using a
+decision tree-based approach,'' \emph{Environ. Sci. Technol.}, vol.~55, no.~12, pp.~8439--8446, 2021, doi:
+10.1021/acs.est.0c07484.
+
+\bibitem{muller2016}
+S.~Muller, P.~Lesage, A.~Ciroth, C.~Mutel, B.~P. Weidema, and R.~Samson, ``The application of the pedigree approach
+to the distributions foreseen in ecoinvent v3,'' \emph{Int. J. Life Cycle Assess.}, vol.~21, no.~9,
+pp.~1327--1337, 2016, doi: 10.1007/s11367-014-0759-5.
+
+\bibitem{ipcc2000}
+J.~Penman \emph{et al.}, Eds., \emph{Good Practice Guidance and Uncertainty Management in National Greenhouse Gas
+Inventories}. IPCC National Greenhouse Gas Inventories Programme, 2000.
+% TODO: confirm the publisher and city of [ipcc2000] (commonly given as IPCC/OECD/IEA/IGES, Hayama; not yet checked).
+
+\bibitem{klaassen2021}
+L.~Kla{\ss}en and C.~Stoll, ``Harmonizing corporate carbon footprints,'' \emph{Nat. Commun.}, vol.~12, 2021, doi:
+10.1038/s41467-021-26349-x.
+% TODO: add the article number of [klaassen2021] (not returned by Crossref; the publisher page needed a sign-in).
+
+\bibitem{busch2022}
+T.~Busch, M.~Johnson, and T.~Pioch, ``Corporate carbon performance data: Quo vadis?'' \emph{J. Ind. Ecol.},
+vol.~26, no.~1, pp.~350--363, 2022, doi: 10.1111/jiec.13008.
+
+\bibitem{cea2024}
+Central Electricity Authority, ``CO$_2$ baseline database for the Indian power sector, user guide, version 20.0,''
+Ministry of Power, New Delhi, India, Dec. 2024.
+
+\bibitem{asi}
+Ministry of Statistics and Programme Implementation, Government of India, ``Annual Survey of Industries 2022--23,
+2023--24 and 2024--25: Unit-level data,'' National Data Archive. [Online]. Available: \mbox{\url{https://microdata.gov.in}}
+
+\bibitem{efron1979}
+B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{Ann. Statist.}, vol.~7, no.~1, pp.~1--26, 1979,
+doi: 10.1214/aos/1176344552.
+
+\bibitem{field2007}
+C.~A. Field and A.~H. Welsh, ``Bootstrapping clustered data,'' \emph{J. Roy. Statist. Soc. B}, vol.~69, no.~3,
+pp.~369--390, 2007, doi: 10.1111/j.1467-9868.2007.00593.x.
+
+\bibitem{holm1979}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2,
+pp.~65--70, 1979.
+\end{thebibliography}
+
+\end{document}
