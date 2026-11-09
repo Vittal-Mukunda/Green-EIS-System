@@ -158,7 +158,16 @@ def test_overall_findings_has_the_matrix_and_every_section():
         "D. Key quantitative findings",
         "E. Cross-gap insights",
         "F. Contributions and unresolved questions",
-        "G. Evidence traceability",
+        "G. Three survey rounds and per-fuel ranges",
+        "H. Evidence traceability",
+    ):
+        assert part in t, part
+    # section G reads the two held-out rounds and the calibration-transfer files from outputs/
+    for part in (
+        "Range fitted on 2023-24",
+        "Coverage 2022-23",
+        "Coverage 2024-25",
+        "Factories behind H5",
     ):
         assert part in t, part
     for column in (

@@ -6,6 +6,7 @@ read from its source file once and shown the same way everywhere. Sources:
 - the study result files written by `python -m greeneis.study.run` (ASI 2023-24, main run, declared
   sensitivity runs and the declared textile cut), read through `greeneis.study.headline`;
 - the aggregate ASI facts written by `python -m greeneis.study.gap_evidence`;
+- the same run on ASI 2022-23 and 2024-25, and the calibration-transfer files of `greeneis.study.calibrate`;
 - the published national estimates (`national.csv`) and the CSTEP recomputation;
 - the factor library.
 
@@ -28,6 +29,17 @@ TEXTILE_FILE = "study_asi_2023-24_explor_nic13.json"
 SENS_100_FILE = "study_asi_2023-24_sens_100.json"
 SENS_NATGAS_FILE = "study_asi_2023-24_sens_natgas.json"
 EVIDENCE_FILE = "gap_evidence_asi_2023-24.json"
+# The same pre-specified run on the two held-out rounds, and the per-fuel ranges fitted on 2023-24 and applied
+# unchanged to each of them (docs/RESULTS_ASI_2022-23.md, docs/RESULTS_ASI_2024-25.md).
+ROUND_FILES = {
+    "2022-23": "study_asi_2022-23.json",
+    "2023-24": MAIN_FILE,
+    "2024-25": "study_asi_2024-25.json",
+}
+CALIBRATION_FILES = {
+    "2022-23": "calibration_transfer_2023-24_to_2022-23.json",
+    "2024-25": "calibration_transfer_2023-24_to_2024-25.json",
+}
 
 FUEL_NAMES = {"grid_electricity": "Electricity", "coal": "Coal", "lpg": "LPG"}
 

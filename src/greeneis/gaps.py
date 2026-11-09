@@ -163,8 +163,8 @@ GAPS: Final[tuple[Gap, ...]] = (
         ),
         evidence=(
             "ASI 2023-24 unit-level file (reported, not metered; registered factories, not informal "
-            "units; one year). Coverage by fuel line is counted from it, and the proxy errors come from "
-            "the pre-specified study run."
+            "units). Coverage by fuel line is counted from it, and the proxy errors come from the "
+            "pre-specified study run, repeated on ASI 2022-23 and 2024-25."
         ),
         status="partial",
         status_reason=(
@@ -176,11 +176,11 @@ GAPS: Final[tuple[Gap, ...]] = (
             "ASI covers registered factories, not informal units.",
             "The reference quantity is what the factory reported, not a metered value.",
             "Only electricity, coal and gas carry a quantity; diesel, furnace oil and other fuels do not.",
-            "One year (2023-24); earlier rounds need a free login that has not been created.",
+            "The page shows 2023-24; 2022-23 and 2024-25 repeat the run but share the survey and its rules.",
         ),
         missing=(
             "Unit-level energy audits or bills with metered quantities for informal manufacturing "
-            "clusters (see docs/DATA_TO_COLLECT.md); ASI 2022-23 and 2021-22 for a held-out year."
+            "clusters (see docs/DATA_TO_COLLECT.md)."
         ),
     ),
     Gap(
@@ -241,7 +241,8 @@ GAPS: Final[tuple[Gap, ...]] = (
         ),
         evidence=(
             "The pre-specified study run on ASI 2023-24 (hypotheses H1 to H3), its two declared "
-            "sensitivity runs and the declared textile cut; the published national estimates; the "
+            "sensitivity runs and the declared textile cut, repeated on ASI 2022-23 and 2024-25 with "
+            "per-fuel ranges fitted on 2023-24 tested on both; the published national estimates; the "
             "recomputation of 56 cells of CSTEP Table 8."
         ),
         status="partial",
@@ -259,8 +260,8 @@ GAPS: Final[tuple[Gap, ...]] = (
             "The cause of the CSTEP table disagreements is unknown; the authors were not contacted.",
         ),
         missing=(
-            "A held-out year to test per-fuel ranges; liquid-fuel quantities; real unit audits for a "
-            "test with owners' own record-keeping."
+            "Metered or audited quantities to test the per-fuel ranges beyond reported data; liquid-fuel "
+            "quantities; real unit audits for a test with owners' own record-keeping."
         ),
     ),
     Gap(

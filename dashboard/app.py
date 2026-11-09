@@ -58,7 +58,7 @@ inject_styles(PAGES)
 
 head = gap_data.result(gap_data.MAIN_FILE)
 status = (
-    (f"Real data: ASI 2023-24 · {head.factories:,} small factories · aggregates only", "")
+    ("Real data: ASI 2022-23 to 2024-25 · aggregates only", "")
     if head
     else ("Real results file not available", "warn")
 )

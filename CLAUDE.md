@@ -32,10 +32,17 @@ the one the project cites.
   microdata for calibration, with BEE or SAMEEKSHA data for worked cases. Waiting on the owner. Synthetic data
   only to exercise code, always labelled. No factory access is assumed.
 - **Frontend is kept** (design system, components, shell); the pages are new.
+- **Scope of what the data support (reframed 2026-11-09).** The motivation is the informal sector; the
+  evidence is ASI returns of **small registered factories** (up to 50 persons; smallest about 10 workers),
+  used as a stand-in. Reported, not metered, quantities; electricity, coal and gas only. The paper says
+  "small registered factories" in its title, abstract and claims, and treats informal units, metered data and
+  liquid fuels as untested. Never write that a result holds for the informal sector. The paper outline is
+  `docs/PAPER_DRAFT.md`.
 - Novelty must not be overclaimed: pedigree-matrix data quality (Weidema; ecoinvent), commercial
   data-quality-to-uncertainty tools (e.g. Verso Climate Hub), SME cost/emissions scenario tools (Zocca et
   al. 2018) and Indian MSME calculators (IIMB, LUME, CarbonTrack) exist. The defensible contribution is the
-  combination, applied to Indian informal-sector fuel data and validated; say "we found no tool that
+  combination, applied to Indian small-factory fuel data (registered factories as a stand-in for informal units) and
+  validated; say "we found no tool that
   combines all three", never "first".
 
 ## 2. Hard rules
@@ -95,7 +102,11 @@ src/greeneis/
                    analysis.py (H1-H5, cluster bootstrap, Holm), asi.py (ASI reader and case table),
                    synthetic.py, run.py (CLI: --source synthetic | csv | asi; --only-sector for exploratory cuts),
                    headline.py (plain readings of a result JSON for the public pages),
-                   gap_evidence.py (ASI aggregates for gaps 1, 3, 4: coverage, cost link, hotspot structure)
+                   gap_evidence.py (ASI aggregates for gaps 1, 3, 4: coverage, cost link, hotspot structure),
+                   calibrate.py (per-fuel ranges fitted on one round, tested on another, cluster bootstrap),
+                   sensitivity.py (H2-H5 under other trust scores and ranges), scrutiny.py (diagnostics on
+                   ASI rate editing), default_proxy.py (Default scaled by output or fixed assets); all four
+                   declared in RESEARCH_DESIGN section 10 first; results in docs/RESULTS_SUPPORTING_ANALYSES.md
   gaps.py          registry of the seven research gaps (Table 5.1): title, sources, attribution, status
   references.py    registry of every cited source, with how far each was verified
 dashboard/         the interface (see docs/UI_DESIGN.md section 8): app.py = Study, one page per gap,
@@ -134,4 +145,5 @@ C:/Users/vitta/greeneis-data/asi/ASI24m.TXT   the 610 MB ASI file, kept OUTSIDE 
 | Sector and data plan | decided 2026-10-26: primary sector textile wet processing (NIC 13), bricks as motivating case; list of data to collect in `docs/DATA_TO_COLLECT.md`; consolidated findings in `docs/FINDINGS.md` |
 | Textile cut (exploratory) | run 2026-10-26 as declared in RESEARCH_DESIGN §10: H1-H3 supported, H4 not supported (100 factories), H5 insufficient data (5); `outputs/study_asi_2023-24_explor_nic13.json` |
 | Repository | `main` replaced by the GreenEIS tree on 2026-10-26 (old LLM Gauge files removed from the tree; kept as tag `archive/llm-gauge`, pushed) |
-| Real-data follow-up | needs the owner: teacher's view on ASI, the portal's terms, free login for 2022-23 and 2021-22 (held-out years), per-fuel calibration (`docs/STUDY_RUNBOOK.md` section A) |
+| Held-out years | **2026-11-09:** ASI 2024-25 and 2022-23 obtained from the owner and run as declared in RESEARCH_DESIGN §10: H1-H5 supported in both, and per-fuel 90% ranges fitted on 2023-24 held at 88-91% coverage in all 12 cells; `docs/RESULTS_ASI_2024-25.md`, `docs/RESULTS_ASI_2022-23.md`; new code `study/calibrate.py` and `asi.read_blocks_csv`. The public site shows all three rounds and the calibration transfer in Overall Findings, section G (2026-11-09); the gap pages still draw their figures from 2023-24 |
+| Real-data follow-up | needs the owner: teacher's view on ASI as a stand-in for informal units, the ASI request form's terms (V-48), 2021-22 if a fourth year is wanted, any metered or audited unit data; paper outline `docs/PAPER_DRAFT.md` |

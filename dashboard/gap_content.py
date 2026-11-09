@@ -204,7 +204,7 @@ def scope_1() -> None:
             ),
             ("Small factories", f"{cov['small_factories']:,}", "open, at most 50 persons"),
             ("States", f"{log['clusters (states)']}", "price groups and bootstrap clusters"),
-            ("Reporting year", "2023-24", "one year only"),
+            ("Reporting year", "2023-24", "run repeated on 2022-23 and 2024-25"),
         ]
     )
     st.markdown(
@@ -507,8 +507,8 @@ def findings_2() -> Findings:
         ),
         answerable=(
             "Partly. The question whether the labels predict error is answered for these factories and "
-            "these proxies; the question whether the assumed ranges are right is answered no. A "
-            "calibrated range per fuel, tested on a held-out year, is not yet available."
+            "these proxies; the question whether the assumed ranges are right is answered no. Per-fuel "
+            "ranges fitted on 2023-24 have been tested on 2022-23 and 2024-25 (Overall Findings, section G)."
         ),
         relation=(
             f"{cite('ceew2018')} showed that its own estimate was far below other studies for brick-kiln "

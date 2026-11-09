@@ -37,6 +37,132 @@ def _origin(g: gaps.Gap) -> Html:
     return Html(origin_cell_html(g))
 
 
+FUEL_ORDER = ("grid_electricity", "coal", "lpg")
+CLASS_NAMES = {"estimated": "Estimated", "default": "Default"}
+
+
+def _ratio(value: float) -> str:
+    """A range end as printed in the paper: two decimals below 10, one above."""
+    return f"{value:.2f}" if value < 10 else f"{value:.1f}"
+
+
+def _three_rounds() -> None:
+    """Section G: the pre-specified run on all three rounds, and the per-fuel ranges tested out of sample."""
+    section(
+        "G. Three survey rounds and per-fuel ranges",
+        "The same pre-specified run on 2022-23 and 2024-25, without any change",
+    )
+    heads = {r: gap_data.result(f) for r, f in gap_data.ROUND_FILES.items()}
+    heads = {r: h for r, h in heads.items() if h is not None}
+    if len(heads) < 2:
+        st.markdown("The result files of the other rounds are not available.")
+        return
+    rounds = list(heads)
+    all_supported = all(v == "supported" for h in heads.values() for v in h.verdicts.values())
+    st.markdown(
+        "The 2023-24 run was repeated on the round before and the round after with every setting, threshold "
+        "and proxy rule unchanged"
+        + (
+            ", and all five hypotheses met their pre-specified criteria in each."
+            if all_supported
+            else "."
+        )
+    )
+
+    def row(label: str, value) -> list:
+        return [label, *(value(heads[r]) for r in rounds)]
+
+    render(
+        table_html(
+            [Column("Measure"), *(Column(r, numeric=True) for r in rounds)],
+            [
+                row("Factories with a usable fuel line", lambda h: f"{h.factories:,}"),
+                row(
+                    "Hypotheses supported (of 5)",
+                    lambda h: str(sum(v == "supported" for v in h.verdicts.values())),
+                ),
+                row(
+                    "Median error, estimated / default",
+                    lambda h: f"{pct(h.estimated_median, 1)} / {pct(h.default_median, 1)}",
+                ),
+                row("Placeholder range contains the footprint", lambda h: pct(h.coverage, 1)),
+                row(
+                    "Top source kept, bills only (lead under 10 points)",
+                    lambda h: (
+                        f"{pct(h.top1_kept, 1)} ({pct(h.top1_thin_lead)})"
+                        if h.top1_thin_lead is not None
+                        else pct(h.top1_kept, 1)
+                    ),
+                ),
+                row("Factories behind H5", lambda h: f"{h.h5_rows:,}"),
+            ],
+        )
+    )
+
+    cal = {r: gap_data.raw(f) for r, f in gap_data.CALIBRATION_FILES.items()}
+    cal = {r: c for r, c in cal.items() if c is not None}
+    if not cal:
+        return
+    cells: dict[tuple[str, str], dict[str, dict]] = {}
+    for r, c in cal.items():
+        for cell in c["cells"]:
+            cells.setdefault((cell["item"], cell["class"]), {})[r] = cell
+    tests = list(cal)
+
+    def order(key: tuple[str, str]) -> tuple[int, bool]:
+        item, cls = key
+        return (
+            FUEL_ORDER.index(item) if item in FUEL_ORDER else len(FUEL_ORDER),
+            cls != "estimated",
+        )
+
+    rows = []
+    for key in sorted(cells, key=order):
+        by_round = cells[key]
+        fit = next(iter(by_round.values()))
+        rows.append(
+            [
+                gap_data.FUEL_NAMES.get(key[0], key[0]),
+                CLASS_NAMES.get(key[1], key[1]),
+                f"{_ratio(fit['r05'])} to {_ratio(fit['r95'])}",
+                *(
+                    f"{pct(by_round[r]['coverage_calibrated'], 1)} "
+                    f"({pct(by_round[r]['coverage_boot_ci95'][0], 1)} to "
+                    f"{pct(by_round[r]['coverage_boot_ci95'][1], 1)})"
+                    if r in by_round
+                    else None
+                    for r in tests
+                ),
+                " / ".join(
+                    pct(by_round[r]["coverage_placeholder"]) for r in tests if r in by_round
+                ),
+            ]
+        )
+    st.markdown(
+        "**Per-fuel 90% ranges.** For each fuel and class, the 5th and 95th percentiles of reported over "
+        "rebuilt quantity in 2023-24 give a range; it was applied unchanged to the other two rounds."
+    )
+    render(
+        table_html(
+            [
+                Column("Fuel"),
+                Column("Class"),
+                Column("Range fitted on 2023-24", note="times the rebuilt quantity"),
+                *(Column(f"Coverage {r}", numeric=True, note="95% interval") for r in tests),
+                Column("Placeholder covers", numeric=True, note=" / ".join(tests)),
+            ],
+            rows,
+        )
+    )
+    st.caption(
+        "Coverage is the share of records whose reported quantity lies inside the range; the test fixed in "
+        "advance counts a cell as transferred when it lies within 85 to 95%. Intervals resample states in both "
+        "rounds. The three rounds share a survey, proxy rules and probably many factories, so this shows "
+        "stability, not independent replication. Electricity rates in the survey are unusually uniform, so "
+        "electricity errors may be understated (docs/RESULTS_SUPPORTING_ANALYSES.md, A3)."
+    )
+
+
 def overall_findings() -> None:
     page_header(
         "Overall Findings",
@@ -81,7 +207,8 @@ def overall_findings() -> None:
         )
     st.markdown(
         "**Most important limitations.** The ASI returns are reported, not metered, and cover registered "
-        "factories, not informal units; the data are one year; only electricity, coal and gas carry a "
+        "factories, not informal units; the pages show one round (2023-24), repeated on two others in "
+        "section G; only electricity, coal and gas carry a "
         "quantity; the trust values are uncalibrated design choices; and gaps 5 to 7 have no data that "
         "could test them."
     )
@@ -326,13 +453,16 @@ def overall_findings() -> None:
     st.markdown("**Future work that needs more data or methods**")
     st.markdown(
         "- Real unit-level audits (docs/DATA_TO_COLLECT.md), above all for textile wet processing.\n"
-        "- A held-out ASI year and per-fuel calibration of the ranges.\n"
+        "- Per-fuel ranges refitted on all three rounds together (a logged change), and a fourth round.\n"
         "- Liquid-fuel quantities, which the ASI return does not hold.\n"
         "- A usability check and a buyer and lender review (protocol written, not run)."
     )
 
-    # ---- G. traceability -------------------------------------------------------------------------
-    section("G. Evidence traceability", "Gap, paper, data, method, result, page")
+    # ---- G. three rounds -------------------------------------------------------------------------
+    _three_rounds()
+
+    # ---- H. traceability -------------------------------------------------------------------------
+    section("H. Evidence traceability", "Gap, paper, data, method, result, page")
     render(
         table_html(
             [
@@ -352,7 +482,11 @@ def overall_findings() -> None:
     )
     st.markdown("**Underlying results**")
     for name, label in (
-        (gap_data.MAIN_FILE, "Main run (JSON)"),
+        (gap_data.MAIN_FILE, "Main run, 2023-24 (JSON)"),
+        (gap_data.ROUND_FILES["2022-23"], "Main run, 2022-23 (JSON)"),
+        (gap_data.ROUND_FILES["2024-25"], "Main run, 2024-25 (JSON)"),
+        (gap_data.CALIBRATION_FILES["2022-23"], "Ranges tested on 2022-23 (JSON)"),
+        (gap_data.CALIBRATION_FILES["2024-25"], "Ranges tested on 2024-25 (JSON)"),
         (gap_data.TEXTILE_FILE, "Textile cut, exploratory (JSON)"),
         (gap_data.EVIDENCE_FILE, "ASI facts for gaps 1, 3 and 4 (JSON)"),
     ):
