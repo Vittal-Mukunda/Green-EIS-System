@@ -32,16 +32,16 @@ the one the project cites.
   microdata for calibration, with BEE or SAMEEKSHA data for worked cases. Waiting on the owner. Synthetic data
   only to exercise code, always labelled. No factory access is assumed.
 - **Frontend is kept** (design system, components, shell); the pages are new.
-- **Scope of what the data support (reframed 2026-11-09).** The motivation is the informal sector; the
-  evidence is ASI returns of **small registered factories** (up to 50 persons; smallest about 10 workers),
-  used as a stand-in. Reported, not metered, quantities; electricity, coal and gas only. The paper says
-  "small registered factories" in its title, abstract and claims, and treats informal units, metered data and
-  liquid fuels as untested. Never write that a result holds for the informal sector. The paper outline is
-  `docs/PAPER_DRAFT.md`.
+- **Scope (reframed 2026-11-09; informal framing dropped 2026-11-28 by the owner).** The project is about
+  **small registered factories** (ASI returns, up to 50 persons; smallest about 10 workers), not a stand-in for
+  anything. The paper and the site do not mention the informal sector at all (only the titles of the CSTEP and
+  CEEW reports keep the word). Reported, not metered, quantities; electricity, coal and gas only; metered data
+  and liquid fuels are untested. Never claim results beyond small registered factories. The paper outline
+  `docs/PAPER_DRAFT.md` predates this change.
 - Novelty must not be overclaimed: pedigree-matrix data quality (Weidema; ecoinvent), commercial
   data-quality-to-uncertainty tools (e.g. Verso Climate Hub), SME cost/emissions scenario tools (Zocca et
   al. 2018) and Indian MSME calculators (IIMB, LUME, CarbonTrack) exist. The defensible contribution is the
-  combination, applied to Indian small-factory fuel data (registered factories as a stand-in for informal units) and
+  combination, applied to fuel data of small registered factories in India and
   validated; say "we found no tool that
   combines all three", never "first".
 

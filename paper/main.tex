@@ -50,7 +50,7 @@ Emission-accounting systems for small manufacturers store numbers of uneven qual
 or filled in with a typical value. A common design labels each input measured, estimated or default and attaches an
 assumed uncertainty range to each label. We describe a provenance-aware design and test its ranges on three rounds
 of India's Annual Survey of Industries (2022--23 to 2024--25), using about 24{,}000 registered factories of at most
-50 persons per round as a stand-in for small units. For each reported electricity, coal and gas quantity we rebuild
+50 persons per round. For each reported electricity, coal and gas quantity we rebuild
 the number as a unit without that record would: spend over a local price (estimated) or a sector median scaled by
 headcount (default). Estimated values err by a median of 6\% for electricity and 17--19\% for coal and LPG, defaults
 by 74--89\%. The placeholder ranges ($\pm5\%$, $\pm25\%$, $\pm50\%$) contained the footprint from reported
@@ -58,20 +58,19 @@ quantities in 78\% of simulated cases against a nominal 90\%. Per-fuel 90\% rang
 88--91\% of records in both other rounds, though state-level bootstrap intervals for coal and estimated LPG extend
 below 85\%. The largest source stayed largest in 96--97\% of multi-input factories from bills alone. Electricity
 rates are unusually uniform, so electricity errors may be understated. Results concern reported quantities in small
-registered factories; informal units, metered data and liquid fuels remain untested.
+registered factories; metered data and liquid fuels remain untested.
 \end{abstract}
 
 \begin{IEEEkeywords}
-carbon accounting, data quality, data provenance, uncertainty, small manufacturers, enterprise information
+carbon accounting, data quality, data provenance, uncertainty, small registered factories, enterprise information
 systems, India
 \end{IEEEkeywords}
 
 \section{Introduction}
-Emissions from India's small and informal manufacturing are known only roughly. Two national studies built from
-different inputs, one from fuel supply \cite{cstep2018} and one from survey-based labour inputs \cite{ceew2018},
-put informal-sector emissions at about 110 and 105 million tonnes of CO$_2$e for 2015--16, but estimates for single
-fuels diverge widely: the comparison in \cite{ceew2018} sets its own figure of 26 million tonnes of brick-kiln coal
-against 35 to 69 million tonnes in three earlier estimates it cites. Both name the same missing element,
+Emissions from India's small factories are known only roughly. National estimates are built top-down, from fuel
+supply \cite{cstep2018} or survey-based labour inputs \cite{ceew2018}, and estimates for single fuels diverge
+widely: the comparison in \cite{ceew2018} sets its own figure of 26 million tonnes of brick-kiln coal against 35 to
+69 million tonnes in three earlier estimates it cites. Both studies name the same missing element,
 validated firm-level fuel data, and a recent audit of 66 MSME units kept its unit data confidential
 \cite{cstep2024}.
 
@@ -80,18 +79,16 @@ A natural design makes the \emph{provenance} of every number a first-class attri
 quantities, or a default), carries a larger uncertainty for weaker classes, and tells the user how far to believe
 the footprint. Data-quality indicators of this kind have a long history in life-cycle assessment
 \cite{weidema1996}, and the uncertainty factors attached to their scores have been derived from data
-\cite{ciroth2016}. What we could not find is a test, for the fuel and electricity inputs of small manufacturers in
+\cite{ciroth2016}. What we could not find is a test, for the fuel and electricity inputs of small registered factories in
 India, of how far such labels predict realised error. The ranges in our own prototype ($\pm5\%$, $\pm25\%$ and
 $\pm50\%$ for measured, estimated and default inputs) were design choices. This paper tests them.
 
-\textbf{Research question.} For small Indian manufacturing units, how well do data-provenance labels predict the
-error of a unit's calculated emissions and the stability of its hotspot ranking, what ranges should the labels
+\textbf{Research question.} For small registered factories in India, how well do data-provenance labels predict the
+error of a factory's calculated emissions and the stability of its hotspot ranking, what ranges should the labels
 carry, and which input's data should be improved first?
 
-\textbf{Scope.} Unit-level fuel data for informal units are not available to us. We use returns of the Annual Survey
-of Industries (ASI), which covers \emph{registered} factories, restricted to those with at most 50 persons, as a
-stand-in for the formal edge of the small-unit population. All results concern these small registered factories;
-we make no claim about informal units.
+\textbf{Scope.} We use returns of the Annual Survey of Industries (ASI), which covers registered factories,
+restricted to those with at most 50 persons. All results concern these small registered factories.
 
 \textbf{Contributions.}
 \begin{enumerate}
@@ -477,8 +474,8 @@ is weak (under 100 factories per round, against a random choice).
 \end{enumerate}
 
 \section{Threats to Validity and Limitations}
-\emph{Population:} ASI covers registered factories (the smallest have about 10 workers); informal units are untested
-and survey weights were ignored. \emph{Reference:} quantities are reported, not metered, and include reporting errors
+\emph{Population:} ASI covers registered factories (the smallest have about 10 workers); survey weights were
+ignored. \emph{Reference:} quantities are reported, not metered, and include reporting errors
 and scrutiny edits; the tails of real errors may be heavier. \emph{Proxies and profiles:} the ranges are properties of
 two proxy rules and of simulated behaviour. \emph{Independence:} the three rounds share a survey, rules and probably
 many factories (identifiers are anonymised per round), so agreement across rounds shows stability, not independent
@@ -494,7 +491,7 @@ Labelling inputs as measured, estimated or default is a sensible way for an emis
 about data quality, but the ranges attached to the labels need to be set per fuel and tested against data. On three
 rounds of returns from small registered factories in India, simple per-fuel ranges fitted on one round held in the
 round after and the round before, and the assumed ranges did not. The main open questions are whether they hold for
-informal units and metered data, and whether survey editing has made electricity look better than it is. Next steps
+metered data, and whether survey editing has made electricity look better than it is. Next steps
 are tests on audited or metered units, liquid fuels and firewood, a full comparison with pedigree-matrix
 calibration, and a usability study with unit owners and lenders.
 

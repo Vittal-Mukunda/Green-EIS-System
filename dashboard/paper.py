@@ -22,7 +22,7 @@ QUESTION = (
 SCOPE = (
     "About 24,000 registered factories of at most 50 persons per round, from three rounds of India's Annual "
     "Survey of Industries (2022-23 to 2024-25). Electricity, coal and gas. Reported, not metered, quantities. "
-    "Informal units, metered data and liquid fuels are untested."
+    "Metered data and liquid fuels are untested."
 )
 HEADLINE = [
     ("Estimated values", "6%", "median error, electricity (17-19% coal, LPG)"),
@@ -43,7 +43,6 @@ CONTRIBUTIONS = [
 
 # ---- Related work --------------------------------------------------------------------------------
 CONTEXT = [
-    ("Informal-sector emissions, 2015-16", "110 and 105", "million t CO2e, two national studies"),
     ("Brick-kiln coal", "26 vs 35-69", "million t, one estimate vs three earlier ones"),
     ("MSME audit", "66 units", "unit data kept confidential"),
 ]
@@ -300,7 +299,7 @@ LESSONS = [
 LIMITS = [
     (
         "Population",
-        "Registered factories (smallest about 10 workers); informal units untested; weights ignored.",
+        "Registered factories (smallest about 10 workers); survey weights ignored.",
     ),
     ("Reference", "Reported, not metered; includes reporting errors and edits."),
     ("Proxies", "Ranges belong to two rules and simulated behaviour."),
