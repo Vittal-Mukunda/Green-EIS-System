@@ -15,6 +15,7 @@ BRAND = "GreenEIS"
 GROUPS = {
     "Paper": vocab.PAPER_PAGES,
     "Results": vocab.RESULT_PAGES,
+    "System": vocab.SYSTEM_PAGES,
     "Takeaways": vocab.TAKEAWAY_PAGES,
     "References": vocab.REFERENCE_PAGES,
 }

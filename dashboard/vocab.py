@@ -12,11 +12,12 @@ from __future__ import annotations
 import re
 from typing import Final
 
-PAPER_PAGES: Final = ("Overview", "Related work", "System", "Data and method")
-RESULT_PAGES: Final = ("Size and intensity", "Within industry", "Benchmark headroom")
-TAKEAWAY_PAGES: Final = ("Lessons and limits",)
+PAPER_PAGES: Final = ("Overview", "Research questions", "Related work", "Method and data")
+RESULT_PAGES: Final = ("RQ1: Small vs large", "RQ2: Benchmark headroom", "Other findings")
+SYSTEM_PAGES: Final = ("GreenEIS",)
+TAKEAWAY_PAGES: Final = ("Limitations", "Conclusion", "Viva questions")
 REFERENCE_PAGES: Final = ("References",)
-PAGES: Final = PAPER_PAGES + RESULT_PAGES + TAKEAWAY_PAGES + REFERENCE_PAGES
+PAGES: Final = PAPER_PAGES + RESULT_PAGES + SYSTEM_PAGES + TAKEAWAY_PAGES + REFERENCE_PAGES
 
 # Pages that are not in the navigation but still run (dashboard/legacy_app.py).
 LEGACY_UNIT_PAGES: Final = ("Data entry", "Summary", "Hotspots", "What-if", "Report")
@@ -25,14 +26,17 @@ LEGACY_PAGES: Final = LEGACY_UNIT_PAGES + LEGACY_REFERENCE_PAGES
 
 # One line under each page name: what the page is for.
 PAGE_NOTES: Final = {
-    "Overview": "The question, the answer and the headline numbers",
+    "Overview": "The central message and the headline numbers",
+    "Research questions": "The two questions, in plain words",
     "Related work": "What exists and what is missing",
-    "System": "How the system benchmarks a factory against its industry",
-    "Data and method": "The survey data and the test fixed in advance",
-    "Size and intensity": "Emissions per rupee by factory size",
-    "Within industry": "Small against large in the same industry",
-    "Benchmark headroom": "How much emission lies above the industry benchmark",
-    "Lessons and limits": "What the results say, what to build, what is not shown",
+    "Method and data": "The survey data and how the comparison works",
+    "RQ1: Small vs large": "Do small factories emit more per rupee?",
+    "RQ2: Benchmark headroom": "How much emission lies above the industry benchmark",
+    "Other findings": "Electricity, who emits most, untracked fuels",
+    "GreenEIS": "The emissions information system prototype",
+    "Limitations": "What the study cannot show",
+    "Conclusion": "What the paper concludes",
+    "Viva questions": "Likely questions and short answers",
     "References": "Sources cited in the paper",
     "Data entry": "Enter a month of energy, fuel and cost data",
     "Summary": "Total emissions and how far to believe them",

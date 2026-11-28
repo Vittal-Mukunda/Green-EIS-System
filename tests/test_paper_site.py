@@ -63,10 +63,11 @@ def test_every_page_runs(page):
 
 def test_the_headline_numbers_are_on_the_pages():
     assert "1.00-1.05" in text(run("Overview", example=False))
-    assert "58.4" in text(run("Size and intensity", example=False))
-    assert "1.02 (0.89-1.15)" in text(run("Within industry", example=False))
-    assert "74-76%" in text(run("Benchmark headroom", example=False))
-    assert "50,721" in text(run("Data and method", example=False))
+    t = text(run("RQ1: Small vs large", example=False))
+    assert "58.4" in t and "1.02 (0.89-1.15)" in t
+    assert "74-76%" in text(run("RQ2: Benchmark headroom", example=False))
+    assert "16-22%" in text(run("Other findings", example=False))
+    assert "50,721" in text(run("Method and data", example=False))
 
 
 def test_every_page_has_a_function_in_sidebar_order():

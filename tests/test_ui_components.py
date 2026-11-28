@@ -135,7 +135,7 @@ def test_every_page_has_an_icon_a_group_and_a_note():
 
 def test_the_navigation_follows_the_paper():
     assert vocab.PAGES[0] == "Overview" and vocab.PAGES[-1] == "References"
-    assert len(vocab.PAGES) == 9
+    assert len(vocab.PAGES) == 12
     assert not set(vocab.LEGACY_PAGES) & set(
         vocab.PAGES
     )  # Data entry and the rest are not in the nav
@@ -156,8 +156,8 @@ def test_navigation_css_puts_a_heading_above_the_first_page_of_each_group_only()
 
 
 def test_the_breadcrumb_names_the_group_and_the_page():
-    html = breadcrumb_html("Within industry")
-    assert "GreenEIS" in html and "Results" in html and "Within industry" in html
+    html = breadcrumb_html("Other findings")
+    assert "GreenEIS" in html and "Results" in html and "Other findings" in html
     assert 'aria-label="Breadcrumb"' in html
     assert (
         breadcrumb_html("References").count("References") == 1
@@ -171,7 +171,7 @@ def test_search_only_offers_pages():
 
 
 def test_slug_is_a_stable_address():
-    assert vocab.slug("What-if") == "what-if" and vocab.slug("Data and method") == "data-and-method"
+    assert vocab.slug("What-if") == "what-if" and vocab.slug("Method and data") == "method-and-data"
     every = vocab.PAGES + vocab.LEGACY_PAGES
     assert len({vocab.slug(p) for p in every}) == len(every)
 

@@ -2,8 +2,8 @@
 
 Every number here is copied from the paper, not recomputed; `tests/test_paper_site.py` checks that each
 number in this file appears in main.tex. Change a number here only after it changes in the paper.
-Ratios are kept as strings so that they print exactly as in the paper (1.00, not 1.0).
-Wording is kept as short and plain as the paper allows.
+Ratios and ranges are kept as strings so that they print exactly as in the paper (1.00, not 1.0).
+Wording is plain: the site explains the paper's findings to a reader who has not read it.
 """
 
 from __future__ import annotations
@@ -16,33 +16,70 @@ SUBTITLE = (
 AUTHORS = "Vittal Mukunda, Vel Varadan, Srujan N, Lavanya LB · RV College of Engineering, Bengaluru"
 
 # ---- Overview ------------------------------------------------------------------------------------
-QUESTION = (
-    "Within the same industry, do small factories emit more per rupee of output than large ones? And how "
-    "much emission lies above each industry's benchmark, the gap an information system would show?"
-)
-SCOPE = (
-    "About 48,000 to 51,000 open registered factories per round, from three rounds of India's Annual Survey "
-    "of Industries (2022-23 to 2024-25). Purchased electricity, coal and gas. Reported, not metered, "
-    "quantities. Liquid fuels and own generation are left out."
+CENTRAL_MESSAGE = (
+    "Small factories are not more polluting per rupee than large factories in the same industry. Large "
+    "factories, though, produce most of the emissions, so finding and improving the most polluting large "
+    "plants would do the most good."
 )
 HEADLINE = [
-    ("All industries pooled", "2x", "large vs small: 50-58 against 25-28 t per Rs crore"),
-    ("Same industry", "1.00-1.05", "small vs large ratio; interval contains 1 every round"),
+    ("Same industry, small vs large", "1.00-1.05", "ratio in the three years; no clear difference"),
+    ("All industries pooled", "2x", "large look twice as intensive: industry mix"),
     ("Electricity only", "16-22%", "more per rupee in small factories"),
-    ("Above industry median", "74-76%", "of large factories' emissions"),
-    ("Large factories", "91%", "of tracked emissions"),
+    ("Above industry median", "about half", "of factories, in every size class"),
+    ("Large factories", "91%", "of all tracked emissions"),
 ]
-ANSWER = (
-    "No. Within an industry, small factories emit about as much per rupee as large ones; the pooled doubling "
-    "is industry mix. The spread among peers is far larger than any size effect, and most of the emission "
-    "above the industry median is in large factories."
+STUDY_AT_A_GLANCE = [
+    ("Data", "India's Annual Survey of Industries, 2022-23, 2023-24 and 2024-25"),
+    ("Factories", "48,366, 49,191 and 50,721 open registered factories"),
+    ("Fuels", "Purchased electricity, coal and gas, as reported by the factory"),
+    ("Measure", "tCO2e per Rs crore of output value (emission intensity)"),
+]
+QUICK_REVISION = [
+    (
+        "RQ1: Do small factories emit more per rupee than large ones in the same industry?",
+        "No clear difference. Ratio 1.02, 1.05 and 1.00; every interval contains 1.",
+    ),
+    (
+        "RQ2: How much of each size group's emissions lies above its industry benchmark?",
+        "About half the factories in every group are above the median, but the excess is largest for "
+        "large factories: 74-76% of their emissions.",
+    ),
+]
+
+# ---- Research questions --------------------------------------------------------------------------
+WHY = (
+    "A common view holds that small factories are wasteful: old equipment, little energy management and no "
+    "one whose job is to watch fuel bills. If that is so, policy should target small units. If large plants "
+    "are as wasteful per rupee, the bigger gains lie where most emissions are, and the tool that finds them "
+    "is an information system that compares each plant with its peers."
+)
+RQS = [
+    (
+        "RQ1",
+        "Within the same industry, do small registered factories in India emit more per rupee of output than "
+        "large ones?",
+        "If two factories make similar products, does the smaller one produce more pollution for the money "
+        "it earns?",
+    ),
+    (
+        "RQ2",
+        "How much of each size class's emissions lies above its industry's benchmark?",
+        "Each factory is compared with the typical (median) factory of its own industry, like a pupil "
+        "compared with the average of their own class. How many are above it, and by how much?",
+    ),
+]
+HYPOTHESIS = (
+    "H-S1: within the same industry, small factories emit more per rupee of output than large ones. "
+    "Supported if the 95% interval of the small-to-large ratio lies above 1, contradicted if below 1, "
+    "unresolved otherwise. Fixed before any figure for factories above 50 persons was computed."
 )
 CONTRIBUTIONS = [
-    "A test, fixed in advance and run on three rounds, of whether small factories are more emission-intensive "
-    "than large ones in the same industry.",
+    "A test, fixed in advance and run on three years of data, of whether small factories are more "
+    "emission-intensive than large ones in the same industry.",
     "Benchmark headroom by size class: how many factories sit above their industry's benchmark, and how much "
     "of the emissions lies above it.",
-    "An information-system design that reports each factory's intensity, its industry benchmark and its excess.",
+    "An information-system design, GreenEIS, that reports each factory's intensity, its industry benchmark "
+    "and its excess.",
 ]
 
 # ---- Related work --------------------------------------------------------------------------------
@@ -71,42 +108,31 @@ STREAMS = [
     ),
 ]
 SEARCH_NOTE = (
-    "We found no study that tests, within industries and over several rounds, whether small Indian factories "
+    "We found no study that tests, within industries and over several years, whether small Indian factories "
     "emit more per rupee than large ones. Search on Crossref and OpenAlex, not a systematic review."
 )
 
-# ---- System --------------------------------------------------------------------------------------
-PIPELINE = [
-    "Input records: quantity, unit and data class; output value of the period",
-    "Factor library (value, unit, source, year) and a decimal engine give tCO2e per input",
-    "Intensity I = E / Y against the industry benchmark B",
-    "Excess max(0, E - B·Y), hotspots and cost link, what-if, one-page report",
+# ---- Method and data -----------------------------------------------------------------------------
+STEPS = [
+    ("Collect the data", "Annual Survey of Industries returns for 2022-23, 2023-24 and 2024-25."),
+    (
+        "Group factories by size",
+        "Small: up to 50 persons. Medium: 51-249. Large: 250 or more.",
+    ),
+    (
+        "Calculate emissions",
+        "From reported purchased electricity, coal and gas, with Indian emission factors.",
+    ),
+    ("Calculate intensity", "Emissions divided by output value: tCO2e per Rs crore."),
+    (
+        "Compare within industry",
+        "Small against large in the same industry, with a statistical model and bootstrap intervals.",
+    ),
+    (
+        "Measure excess",
+        "Each factory against its industry's median and 25th-percentile intensity.",
+    ),
 ]
-FORMULA_X = r"X = \max\left(0,\; E - B\,Y\right)"
-FORMULA_NOTE = (
-    "E: the factory's emissions from tracked inputs. Y: its output in Rs crore. B: the benchmark intensity of "
-    "its industry, the median or the stricter 25th percentile."
-)
-EXCESS_NOTE = (
-    "The excess is a gap to peers, not a measured saving: it says where to look, not what can be cut. "
-    "In the paper it is computed on the survey data; the data-entry interface does not yet show it."
-)
-FACTORS = [
-    ("Grid electricity", "0.727 tCO2/MWh", "CEA, 2023-24, used for all three rounds"),
-    ("Methane (CH4)", "28", "100-year warming potential"),
-    ("Nitrous oxide (N2O)", "265", "100-year warming potential"),
-]
-CHECKS = [
-    ("Worked example", "38.97 tCO2e", "four inputs, hand-calculated"),
-    ("CSTEP table rebuilt", "43 of 56", "cells match"),
-    ("Flagged, not corrected", "13", "cells that differ"),
-]
-NOT_TESTED = (
-    "Hotspots, cost link, what-if and recommendations are not evaluated, and no user study was run. "
-    "The system estimates; it does not certify."
-)
-
-# ---- Data and method -----------------------------------------------------------------------------
 ROUNDS = ("2022-23", "2023-24", "2024-25")
 SAMPLE = [
     ("All factories", "48,366", "49,191", "50,721"),
@@ -124,44 +150,50 @@ DATA_NOTES = [
     "left out.",
 ]
 METHOD = [
-    ("Intensity", "tCO2e per Rs crore of output value"),
-    ("Test", "ln(intensity) on size class, with industry fixed effects; ratio of small to large"),
+    ("Model", "ln(intensity) on size class, with industry fixed effects; ratio of small to large"),
     ("Interval", "Bootstrap resampling states, 1,000 draws"),
     (
-        "Decision",
-        "Supported if the interval is above 1, contradicted if below 1, otherwise unresolved",
+        "Checks",
+        "E1 electricity only; E2 little untracked fuel; E3 trimmed tails; E4 survey weights",
     ),
-    ("Headroom", "Industries with at least 10 factories; benchmark = median or 25th percentile"),
+    ("Benchmark", "Industries with at least 10 factories; median or 25th percentile"),
 ]
-METHOD_NOTE = (
-    "The hypothesis, its decision rule and four sensitivity runs were fixed before any figure for factories "
-    "above 50 persons was computed."
+FORMULA_X = r"X = \max\left(0,\; E - B\,Y\right)"
+FORMULA_NOTE = (
+    "Excess X. E: the factory's emissions from tracked inputs. Y: its output in Rs crore. B: the benchmark "
+    "intensity of its industry (median, or the stricter 25th percentile)."
 )
 
-# ---- Size and intensity (Table II, 2024-25) ------------------------------------------------------
+# ---- RQ1: small vs large -------------------------------------------------------------------------
+RQ1_VERDICT = (
+    "Not supported. Within the same industry, small factories emitted 2% more per rupee than large ones in "
+    "2022-23, 5% more in 2023-24 and 0% in 2024-25, and every interval contains 1. The data cannot show that "
+    "small factories pollute more."
+)
+RQ1_STATS = [
+    ("2022-23", "1.02", "interval 0.89-1.15"),
+    ("2023-24", "1.05", "interval 0.94-1.16"),
+    ("2024-25", "1.00", "interval 0.90-1.11"),
+]
+POOLED_POINT = (
+    "Comparing all industries together, large factories look about twice as intensive: 50-58 against 25-28 "
+    "tCO2e per Rs crore. That is because large factories sit in heavier industries. The type of industry "
+    "matters more than factory size."
+)
 BANDS = [
-    # persons, factories, median, IQR, pooled, output share, emission share
+    # persons, factories, median, IQR, pooled, output share, emission share (2024-25)
     ("1-50", "19,817", "16.9", "6.5-46.3", "24.8", "2.5%", "1.3%"),
     ("51-100", "6,220", "16.1", "6.0-48.2", "27.1", "2.6%", "1.5%"),
     ("101-249", "11,500", "15.5", "6.1-41.7", "29.4", "10.3%", "6.5%"),
     ("250-999", "10,510", "15.7", "6.5-38.4", "35.4", "29.5%", "22.2%"),
     ("1,000+", "2,674", "17.3", "6.6-42.1", "58.4", "55.1%", "68.5%"),
 ]
-BANDS_SUMMARY = (
-    "Pooled intensity roughly doubles from small to large factories (25-28 against 50-58 t per Rs crore over "
-    "the three rounds). The median factory shows no such rise."
+BANDS_NOTE = (
+    "Pooled = total emissions ÷ total output. The median factory does not get more intensive with size; the "
+    "pooled figure does, because of the largest plants in heavy industries."
 )
-BANDS_NOTES = [
-    "Pooled = total emissions ÷ total output. The largest plants drive it: factories of 1,000+ persons give "
-    "55-57% of output and 68-70% of tracked emissions.",
-    "Large factories: 84-85% of output and 91% of tracked emissions. Small: 2.5-2.6% of output and 1.3-1.4% "
-    "of emissions.",
-    "Medians in the three rounds: 16.9-18.6 small, 15.6-16.7 medium, 16.0-16.8 large.",
-]
-
-# ---- Within industry (Table III) -----------------------------------------------------------------
 RATIOS = [
-    # run, then (ratio, low, high) for each round
+    # run, then (ratio, low, high) for each year
     ("Main", ("1.02", "0.89", "1.15"), ("1.05", "0.94", "1.16"), ("1.00", "0.90", "1.11")),
     (
         "E1 electricity only",
@@ -194,55 +226,79 @@ RATIOS = [
         ("0.97", "0.88", "1.11"),
     ),
 ]
-RATIOS_SUMMARY = (
-    "Small factories are 2%, 5% and 0% more intensive than large ones in the same industry, and every interval "
-    "contains 1. The hypothesis is unresolved in all three rounds."
-)
 RATIOS_NOTES = [
+    "A ratio above 1 means small factories emit more per rupee than large ones in the same industry.",
     "The intervals rule out a small-factory penalty above about 16% and a large-factory penalty above about 12%.",
-    "Only electricity alone differs: small factories emit 16-22% more per rupee from purchased electricity. "
-    "Large plants may generate part of their own power, which the survey gives without a quantity; untested.",
-    "Untracked fuels take a similar share of energy spend in every class: 18.6-19.3% small, 16.6-19.3% medium, "
-    "19.3-20.0% large.",
+    "The checks E2 to E4 leave every interval containing 1. Only electricity alone (E1) differs; see Other "
+    "findings.",
 ]
 
-# ---- Benchmark headroom (Table IV) ---------------------------------------------------------------
+# ---- RQ2: benchmark headroom ---------------------------------------------------------------------
+RQ2_VERDICT = (
+    "About half the factories in every size class are above their industry median. Large factories carry the "
+    "largest excess, 74-76% of their emissions, and they emit 91% of the total, so most of the room for "
+    "improvement is there."
+)
 HEADROOM = [
     # class, above median, excess at median, above 25th pct, excess at 25th pct
     ("Small", "51%", "59-60%", "74%", "78-79%"),
     ("Medium", "49%", "57-59%", "75%", "77-79%"),
     ("Large", "50%", "74-76%", "76-77%", "88-89%"),
 ]
-HEADROOM_SUMMARY = (
-    "In every class about half the factories sit above their industry median. The emission above it is "
-    "59-60% of small factories' total and 74-76% of large factories'. Large factories emit 91% of the total, "
-    "so most of the headroom is there."
-)
-HEADROOM_NOTES = [
-    "Range over the three rounds. Excess = emissions above the benchmark at the same output, as a share of "
-    "the class's tracked emissions. Industries with at least 10 factories (31-32 per round).",
-    "Within each class, intensity varies by a factor of six to seven and a half between the 25th and 75th "
-    "percentile.",
+HEADROOM_READ = [
+    "Above: share of factories more intensive than the benchmark.",
+    "Excess: emissions above the benchmark at the same output, as a share of the class's tracked emissions. "
+    "Range over the three years; industries with at least 10 factories (31-32 per year).",
     "All classes together: 72-75% of tracked emissions lie above the median, 87-88% above the 25th percentile.",
-    "These shares measure how unequal intensity is among peers. They shrink if product mix within an industry "
-    "really differs.",
 ]
+HEADROOM_CAUTION = (
+    "Excess is a gap to similar factories, not pollution proven to be avoidable. A factory above its benchmark "
+    "may make a heavier product. The shares shrink if product mix within an industry really differs."
+)
 
-# ---- Lessons and limits --------------------------------------------------------------------------
-FINDINGS = [
-    (
-        "Small is not dirtier per rupee",
-        "Within an industry, no sign that small factories emit more per rupee; a gap above about 16% either "
-        "way is ruled out. The pooled doubling reflects industry mix.",
-    ),
-    (
-        "Where an information system pays",
-        "Peer spread dwarfs any size effect, and the excess is largest among large factories. A system that "
-        "benchmarks each factory against its industry points first to the most intensive large plants. "
-        "A design argument, not a result.",
-    ),
+# ---- Other findings ------------------------------------------------------------------------------
+ELECTRICITY = (
+    "On purchased electricity alone, small factories emit 16-22% more per rupee than large ones in the same "
+    "industry, with intervals above 1 in all three years; medium factories emit 0.89-0.90 times as much as "
+    "large ones. One possible reason is that large plants generate part of their own electricity, which the "
+    "survey records without a quantity. This could not be tested."
+)
+SHARES = [
+    ("Large factories, output", "84-85%", "of all output"),
+    ("Large factories, emissions", "91%", "of tracked emissions"),
+    ("Small factories, output", "2.5-2.6%", "of all output"),
+    ("Small factories, emissions", "1.3-1.4%", "of tracked emissions"),
 ]
-LESSONS = [
+SHARES_NOTE = "Factories of 1,000 or more persons alone give 55-57% of output and 68-70% of tracked emissions."
+UNTRACKED = [
+    ("Small", "18.6-19.3%"),
+    ("Medium", "16.6-19.3%"),
+    ("Large", "19.3-20.0%"),
+]
+UNTRACKED_NOTE = (
+    "About a fifth of energy spend goes on fuels the survey gives without a quantity. The share is similar in "
+    "every class, so missing fuels do not seem to tilt the comparison, but better monitoring is needed."
+)
+SPREAD = (
+    "Within each size class, intensity differs by a factor of six to seven and a half between the 25th and "
+    "75th percentile: the spread among similar factories is far larger than any size effect."
+)
+
+# ---- GreenEIS ------------------------------------------------------------------------------------
+GREENEIS_INTRO = (
+    "GreenEIS is the prototype emissions information system built in this project. Think of it as a health "
+    "check for a factory's emissions: it says how the factory compares with similar factories."
+)
+GREENEIS_STEPS = [
+    "Collect the factory's electricity, fuel, energy cost and output data, with the data class of each input "
+    "(measured, estimated or default)",
+    "Calculate greenhouse gas emissions with a factor library (value, unit, source, year) and a decimal engine",
+    "Calculate emission intensity: emissions per Rs crore of output",
+    "Compare it with the industry benchmark",
+    "Show the excess above the benchmark, and where emissions and cost come from",
+    "Give a what-if, recommendations and a one-page report",
+]
+DESIGN_LESSONS = [
     ("Compare within an industry", "An intensity alone mostly reflects what a factory makes."),
     (
         "Report intensity per rupee and excess in tonnes",
@@ -254,27 +310,106 @@ LESSONS = [
     ),
     ("Treat the excess as a question", "It is a prompt for an audit, not a verdict."),
 ]
+FACTORS = [
+    ("Grid electricity", "0.727 tCO2/MWh", "CEA, 2023-24, used for all three years"),
+    ("Methane (CH4)", "28", "100-year warming potential"),
+    ("Nitrous oxide (N2O)", "265", "100-year warming potential"),
+]
+CHECKS = [
+    ("Worked example", "38.97 tCO2e", "four inputs, hand-calculated"),
+    ("CSTEP table rebuilt", "43 of 56", "cells match"),
+    ("Flagged, not corrected", "13", "cells that differ"),
+]
+PROTOTYPE_NOTE = (
+    "A prototype. It has not been tested with users, and its effect on what factories do is unknown. In the "
+    "paper the benchmark and excess are computed on the survey data; the data-entry interface does not yet "
+    "show them. The system estimates; it does not certify."
+)
+
+# ---- Limitations ---------------------------------------------------------------------------------
 LIMITS = [
-    ("Population", "Registered factories only; survey weights ignored in the main run."),
-    ("Reference", "Reported, not metered."),
     (
-        "Fuels",
-        "Liquid fuels, firewood and own generation absent; about a fifth of energy spend untracked.",
+        "Limited fuel data",
+        "Petrol, diesel, furnace oil, firewood and own-generated electricity are left out.",
     ),
-    ("Industry", "Two-digit divisions are broad; product mix can differ by size."),
-    ("Output", "Value, not physical quantity, so prices enter the intensity."),
-    ("Causation", "Size is not assigned; associations only."),
+    ("Reported data", "Quantities are what factories reported, not metered values."),
+    ("Limited population", "Registered factories only; survey weights ignored in the main run."),
+    ("Broad industries", "Two-digit industry codes; product mix can differ by size."),
+    ("Output in rupees", "Value, not physical quantity, so prices enter the intensity."),
+    ("No causal proof", "Size is not assigned; the study shows associations, not causes."),
     (
-        "Independence",
-        "Rounds share a survey and probably many factories: stability, not replication.",
+        "Not independent years",
+        "The years share a survey and probably many factories: stability, not replication.",
     ),
-    ("Headroom", "A statistic of peers, not a technical potential."),
-    ("System", "Not tested with users; benchmark and excess not yet in the interface."),
+    (
+        "Benchmark is not potential",
+        "Being above the benchmark does not mean all excess can be removed.",
+    ),
+    ("Prototype not tested", "GreenEIS has not been tested with users."),
+]
+
+# ---- Conclusion ----------------------------------------------------------------------------------
+CONCLUSION = [
+    "Small factories do not emit more per rupee than large factories in the same industry.",
+    "The apparent doubling of intensity with size comes from industry mix.",
+    "In every size class about half the factories are above their industry median.",
+    "The excess is largest among large factories, which emit most of the total.",
+    "A system that benchmarks each factory against its own industry would point to the most intensive large "
+    "plants first.",
 ]
 NEXT_STEPS = (
-    "Next: physical output and finer industry codes, liquid fuels and own generation, and a field test of "
-    "whether showing the benchmark leads factories to act."
+    "Physical output and finer industry codes, liquid fuels and own generation, and a field test of whether "
+    "showing the benchmark leads factories to act."
 )
+
+# ---- Viva questions -----------------------------------------------------------------------------
+QA = [
+    (
+        "What is the main objective?",
+        "To test whether small factories emit more greenhouse gas per rupee of output than large ones in the "
+        "same industry, and to measure how much emission lies above industry benchmarks.",
+    ),
+    (
+        "What is the most important finding?",
+        "Within the same industry, size makes no clear difference to emission intensity: the small-to-large "
+        "ratio is 1.00-1.05 and every interval contains 1.",
+    ),
+    (
+        "Why do large factories look twice as intensive overall?",
+        "Because they sit in heavier industries. Pooled over all industries they emit 50-58 against 25-28 "
+        "tCO2e per Rs crore, but within an industry the gap disappears.",
+    ),
+    (
+        "Why do large factories matter most for cutting emissions?",
+        "They emit 91% of tracked emissions, and their excess above the industry median is 74-76% of their "
+        "emissions.",
+    ),
+    (
+        "What is the difference between emission intensity and excess?",
+        "Intensity is emissions per rupee of output. Excess is the emission above the industry benchmark at "
+        "the same output.",
+    ),
+    (
+        "What is GreenEIS?",
+        "A prototype emissions information system that calculates a factory's emissions and intensity and "
+        "compares them with its industry benchmark.",
+    ),
+    (
+        "What is the one exception in the results?",
+        "Electricity alone: small factories emit 16-22% more per rupee from purchased electricity. Large "
+        "plants may generate some of their own power; this was not tested.",
+    ),
+    (
+        "What is the practical use?",
+        "It shows where to look first: the most intensive large plants in each industry. It does not show "
+        "that a system reduces emissions.",
+    ),
+    (
+        "What is the biggest limitation?",
+        "Not all fuels are covered, quantities are reported rather than metered, and the study does not show "
+        "that an information system actually cuts emissions.",
+    ),
+]
 
 # ---- References (the paper's bibliography, in its order) -------------------------------------------
 REFERENCES = [

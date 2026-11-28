@@ -129,9 +129,9 @@ def test_a_page_address_opens_that_page():
     at.run()
     assert at.session_state["view"] == "Hotspots"
     at = AppTest.from_file(str(DASHBOARD / "app.py"), default_timeout=120)
-    at.query_params["page"] = "lessons-and-limits"
+    at.query_params["page"] = "rq1-small-vs-large"
     at.run()
-    assert at.session_state["view"] == "Lessons and limits"
+    assert at.session_state["view"] == "RQ1: Small vs large"
 
 
 # ---- the example's numbers ----------------------------------------------------------------------
