@@ -13,9 +13,9 @@ BRAND = "GreenEIS"
 
 # The sidebar's groups; also the breadcrumb's first level.
 GROUPS = {
-    "Study": vocab.STUDY_PAGES,
-    "Analyses": vocab.ANALYSIS_PAGES,
-    "Findings": vocab.FINDINGS_PAGES,
+    "Paper": vocab.PAPER_PAGES,
+    "Results": vocab.RESULT_PAGES,
+    "Takeaways": vocab.TAKEAWAY_PAGES,
     "References": vocab.REFERENCE_PAGES,
 }
 # Pages outside the navigation (dashboard/legacy_app.py).

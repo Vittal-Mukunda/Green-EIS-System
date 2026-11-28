@@ -1,6 +1,6 @@
 """The pages, run through Streamlit's AppTest.
 
-The research navigation (Study, one page per gap, Overall Findings, References) runs `dashboard/app.py`;
+The paper site (Overview to References) runs `dashboard/app.py`;
 the earlier unit tool and reference pages run `dashboard/legacy_app.py`. The example factory's numbers are
 the hand-worked ones (see test_analysis_modules.py): 38.97 tCO2e, trust index 0.72, plus or minus 12.9%.
 The literals about the real ASI results were read by hand from outputs/*.json, not recomputed."""
@@ -98,11 +98,11 @@ def test_the_example_is_labelled_on_every_unit_page():
         assert "not real data" in html(at), page
 
 
-def test_the_app_opens_on_the_study_page():
+def test_the_app_opens_on_the_overview_page():
     at = AppTest.from_file(str(DASHBOARD / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception, [e.value for e in at.exception]
-    assert at.session_state["view"] == "Study"
+    assert at.session_state["view"] == "Overview"
 
 
 def test_the_unit_tool_starts_with_no_unit_data():
@@ -129,9 +129,9 @@ def test_a_page_address_opens_that_page():
     at.run()
     assert at.session_state["view"] == "Hotspots"
     at = AppTest.from_file(str(DASHBOARD / "app.py"), default_timeout=120)
-    at.query_params["page"] = "gap-3-what-to-fix-first"
+    at.query_params["page"] = "lessons-and-limits"
     at.run()
-    assert at.session_state["view"] == vocab.gap_page(3)
+    assert at.session_state["view"] == "Lessons and limits"
 
 
 # ---- the example's numbers ----------------------------------------------------------------------

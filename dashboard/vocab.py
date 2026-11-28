@@ -1,8 +1,7 @@
 """Page names, in sidebar order. The groups they sit in are in `components/page_header.GROUPS`.
 
-The user-facing navigation is Study, one analysis page per research gap, Overall Findings, References.
-The analysis pages are generated from `greeneis.gaps.GAPS`, so adding or renaming a gap changes the
-sidebar, the Study page and the findings table together.
+The navigation follows the paper (paper/main.tex): its parts, its results, its lessons and its references.
+The pages themselves are in `pages_paper.py`, and all their words and numbers in `paper.py`.
 
 The unit tool (Data entry, Summary, Hotspots, What-if, Report) and the earlier reference pages are not in
 this navigation. Their code is kept and runs from `dashboard/legacy_app.py`; see `LEGACY_PAGES`.
@@ -13,13 +12,11 @@ from __future__ import annotations
 import re
 from typing import Final
 
-from greeneis import gaps
-
-STUDY_PAGES: Final = ("Study",)
-ANALYSIS_PAGES: Final = tuple(g.nav_label for g in gaps.GAPS)
-FINDINGS_PAGES: Final = ("Overall Findings",)
+PAPER_PAGES: Final = ("Overview", "Related work", "System", "Data and method")
+RESULT_PAGES: Final = ("Proxy errors", "Hypotheses", "Ranges", "Robustness")
+TAKEAWAY_PAGES: Final = ("Lessons and limits",)
 REFERENCE_PAGES: Final = ("References",)
-PAGES: Final = STUDY_PAGES + ANALYSIS_PAGES + FINDINGS_PAGES + REFERENCE_PAGES
+PAGES: Final = PAPER_PAGES + RESULT_PAGES + TAKEAWAY_PAGES + REFERENCE_PAGES
 
 # Pages that are not in the navigation but still run (dashboard/legacy_app.py).
 LEGACY_UNIT_PAGES: Final = ("Data entry", "Summary", "Hotspots", "What-if", "Report")
@@ -28,10 +25,16 @@ LEGACY_PAGES: Final = LEGACY_UNIT_PAGES + LEGACY_REFERENCE_PAGES
 
 # One line under each page name: what the page is for.
 PAGE_NOTES: Final = {
-    "Study": "Why the project exists, and the seven research gaps",
-    **{g.nav_label: g.question for g in gaps.GAPS},
-    "Overall Findings": "What was found, what is unresolved, and the evidence behind each",
-    "References": "Every source cited, and how far each was checked",
+    "Overview": "The question, the answer and the headline numbers",
+    "Related work": "What exists and what is missing",
+    "System": "How the system labels and combines inputs",
+    "Data and method": "The survey data and how the guesses were tested",
+    "Proxy errors": "How far each kind of guess is off",
+    "Hypotheses": "The five tests, round by round",
+    "Ranges": "Per-fuel ranges tested on other rounds",
+    "Robustness": "Other settings and survey editing",
+    "Lessons and limits": "What to build, and what is not shown",
+    "References": "Sources cited in the paper",
     "Data entry": "Enter a month of energy, fuel and cost data",
     "Summary": "Total emissions and how far to believe them",
     "Hotspots": "Where emissions and cost come from",
@@ -46,8 +49,3 @@ PAGE_NOTES: Final = {
 def slug(text: str) -> str:
     """A page name as it appears in a web address: 'What-if' becomes 'what-if'."""
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def gap_page(number: int) -> str:
-    """The navigation label of the analysis page for gap `number`."""
-    return gaps.get(number).nav_label

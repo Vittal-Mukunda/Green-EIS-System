@@ -5,25 +5,19 @@ decorative (aria-hidden); the words beside them carry the meaning.
 
 from __future__ import annotations
 
-from greeneis import gaps
-
 from .markup import esc
 
-# page -> icon, used by the sidebar and the home page
-GAP_ICONS = {
-    1: "database",
-    2: "verified",
-    3: "whatshot",
-    4: "payments",
-    5: "tune",
-    6: "build",
-    7: "description",
-}
-
+# page -> icon, used by the sidebar
 PAGE_ICONS = {
-    "Study": "menu_book",
-    **{gaps.get(n).nav_label: glyph for n, glyph in GAP_ICONS.items()},
-    "Overall Findings": "fact_check",
+    "Overview": "home",
+    "Related work": "travel_explore",
+    "System": "account_tree",
+    "Data and method": "dataset",
+    "Proxy errors": "straighten",
+    "Hypotheses": "rule",
+    "Ranges": "linear_scale",
+    "Robustness": "shield",
+    "Lessons and limits": "lightbulb",
     "References": "library_books",
     "Data entry": "edit_note",
     "Summary": "dashboard",
