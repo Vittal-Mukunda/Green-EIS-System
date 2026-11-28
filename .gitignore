@@ -33,6 +33,8 @@ outputs/*
 !outputs/sensitivity_trust.json
 !outputs/scrutiny_diagnostics.json
 !outputs/default_proxy_alternatives.json
+# study S, factory size and emission intensity (aggregates only); the paper's numbers come from it
+!outputs/size_intensity.json
 
 # LaTeX build files (paper/)
 paper/*.aux

@@ -234,3 +234,36 @@ Process emissions, Scope 3, LCA, real-time sensors, certification, bill/invoice 
   Default inputs with the absolute total error, each with a state-level cluster-bootstrap 95% interval (1,000
   draws); and, for H4, the number of factories with a thin lead (under 10 percentage points) under `bills_only`
   and how often the top source is kept among them and among the others. Exploratory; no verdict changes.
+- **2026-11-28, new study S: emission intensity by factory size (owner's decision; declared before any figure
+  for factories above 50 persons was computed).** The owner redirected the paper from calibrating the trust
+  labels to comparing small and large registered factories and arguing for an emissions information system.
+  Everything below was fixed before the run; code `study/size_intensity.py`, result
+  `outputs/size_intensity.json`.
+  *Population, per round (2022-23, 2023-24, 2024-25):* open factories with persons recorded and above 0, a
+  usable 2-digit NIC division (not 99), output value above 0 (Block J product rows summed, as in A4) and at least
+  one tracked input (purchased electricity, coal or gas with quantity and value above 0 and a convertible unit;
+  gas read as LPG, as in the main study). No upper size limit. Survey multipliers ignored in the main run.
+  *Emissions:* tracked inputs only, through the engine and factor library (grid factor 0.727 tCO2/MWh for every
+  round). Fuels without a quantity (petrol, diesel and oil; other fuel; own-generated electricity) cannot be
+  converted and are left out; their share of fuel spend is reported by size class (see C1).
+  *Intensity:* tCO2e per Rs crore of output value. *Size classes by total persons:* small at most 50, medium 51
+  to 249, large 250 or more. *Bands (descriptive gradient):* 1-50, 51-100, 101-249, 250-999, 1,000 or more.
+  *H-S1 (tested):* within the same industry, small factories emit more per rupee of output than large ones.
+  Measure: OLS of ln(intensity) on size-class dummies with NIC-division fixed effects, per round; the ratio
+  exp(b_small - b_large). 95% interval from a cluster bootstrap over states (1,000 draws, seed 20261128). The
+  hypothesis is supported in a round if the interval lies above 1, contradicted if it lies below 1, and
+  unresolved otherwise. The same for medium against large is reported, untested.
+  *Descriptive:* per class and band, factories, median and quartiles of intensity, pooled intensity (sum of
+  emissions over sum of output), share of total output and of tracked emissions; tracked energy spend as a share
+  of output.
+  *C1, coverage by size:* per class, the share of fuel and electricity spend (tracked plus the three lines
+  without quantity) that falls on lines without quantity.
+  *B1, benchmark headroom (descriptive; the information-system argument):* within each NIC division and round
+  with at least 10 factories, the benchmark is the median intensity. A factory's excess is its emissions minus
+  benchmark x its output, floored at 0. Report per class the share of factories above the benchmark and the excess
+  as a share of the class's tracked emissions; the same with the 25th percentile as the benchmark.
+  *Sensitivities (ratio of H-S1 only, same bootstrap):* E1 electricity emissions only (factories with
+  electricity); E2 factories whose untracked share of fuel spend is below 10%; E3 trimming the 1% tails of ln
+  intensity per round; E4 multiplier-weighted least squares. No verdict changes with them; they are reported.
+  *Not claimed:* that size causes the difference (prices, product mix within a division and untracked fuels can
+  all differ by size), or that any factory used an information system.

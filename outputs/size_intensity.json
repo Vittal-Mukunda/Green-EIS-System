@@ -1,0 +1,896 @@
+{
+  "provenance": {
+    "study": "S, emission intensity by factory size (RESEARCH_DESIGN section 10, 2026-11-28)",
+    "synthetic": false,
+    "aggregates_only": true,
+    "reference_quantity": "reported in the ASI return, not metered",
+    "gas_item": "lpg",
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20261128,
+      "cluster": "state"
+    },
+    "created_utc": "2026-11-28T08:32:14Z"
+  },
+  "rounds": {
+    "2022-23": {
+      "round": "2022-23",
+      "data_log": {
+        "factories in file": 68462,
+        "open factories": 56230,
+        "open with persons recorded": 56229,
+        "dropped: industry code unusable": 0,
+        "with output value": 48812,
+        "tracked records dropped: unit not convertible": 0,
+        "with a tracked input (population)": 48366,
+        "factories: small": 19755,
+        "factories: medium": 16867,
+        "factories: large": 11744,
+        "states": 35,
+        "industry divisions": 36
+      },
+      "h_s1": {
+        "small_vs_large": {
+          "ratio": 1.016939418525275,
+          "ci95": [
+            0.8899483269261322,
+            1.1459547514502644
+          ],
+          "draws": 1000
+        },
+        "medium_vs_large": {
+          "ratio": 0.9951183574912954,
+          "ci95": [
+            0.8831737019784777,
+            1.1416752774604557
+          ],
+          "draws": 1000
+        },
+        "verdict": "unresolved"
+      },
+      "by_class": [
+        {
+          "class": "small",
+          "factories": 19755,
+          "intensity_median": 18.021663659168745,
+          "intensity_q25": 6.7466291475696485,
+          "intensity_q75": 49.86720115395393,
+          "intensity_pooled": 28.15625100732297,
+          "output_share": 0.024706574603070745,
+          "co2e_share": 0.012939661544050147,
+          "energy_spend_share_of_output_pooled": 0.029729040413078233,
+          "energy_spend_share_of_output_median": 0.020507369590504042
+        },
+        {
+          "class": "medium",
+          "factories": 16867,
+          "intensity_median": 16.31676290039501,
+          "intensity_q25": 6.443116189030353,
+          "intensity_q75": 46.67650648451547,
+          "intensity_pooled": 29.794341397833605,
+          "output_share": 0.13290119190880142,
+          "co2e_share": 0.07365431871315566,
+          "energy_spend_share_of_output_pooled": 0.029264901342259723,
+          "energy_spend_share_of_output_median": 0.019232488059775118
+        },
+        {
+          "class": "large",
+          "factories": 11744,
+          "intensity_median": 16.547114074642224,
+          "intensity_q25": 6.726617755006681,
+          "intensity_q75": 41.47193932313753,
+          "intensity_pooled": 58.29267219152498,
+          "output_share": 0.8423922334881279,
+          "co2e_share": 0.9134060197427942,
+          "energy_spend_share_of_output_pooled": 0.03974426336105257,
+          "energy_spend_share_of_output_median": 0.019318073201518755
+        }
+      ],
+      "by_band": [
+        {
+          "band": "1-50",
+          "factories": 19755,
+          "intensity_median": 18.021663659168745,
+          "intensity_q25": 6.7466291475696485,
+          "intensity_q75": 49.86720115395393,
+          "intensity_pooled": 28.15625100732297,
+          "output_share": 0.024706574603070745,
+          "co2e_share": 0.012939661544050147,
+          "energy_spend_share_of_output_pooled": 0.029729040413078233,
+          "energy_spend_share_of_output_median": 0.020507369590504042
+        },
+        {
+          "band": "51-100",
+          "factories": 5955,
+          "intensity_median": 17.287130322279214,
+          "intensity_q25": 6.525515106027504,
+          "intensity_q75": 53.581507602696995,
+          "intensity_pooled": 29.95352473682019,
+          "output_share": 0.025716023141402814,
+          "co2e_share": 0.014328056771816705,
+          "energy_spend_share_of_output_pooled": 0.030568754512954308,
+          "energy_spend_share_of_output_median": 0.020226939727265074
+        },
+        {
+          "band": "101-249",
+          "factories": 10912,
+          "intensity_median": 15.819931080763354,
+          "intensity_q25": 6.419731218291442,
+          "intensity_q75": 43.076993779567445,
+          "intensity_pooled": 29.75614989730998,
+          "output_share": 0.10718516876739861,
+          "co2e_share": 0.059326261941338956,
+          "energy_spend_share_of_output_pooled": 0.02895207897423849,
+          "energy_spend_share_of_output_median": 0.018705577923616015
+        },
+        {
+          "band": "250-999",
+          "factories": 9445,
+          "intensity_median": 16.092212791769487,
+          "intensity_q25": 6.630563139772795,
+          "intensity_q75": 40.0067397552199,
+          "intensity_pooled": 42.509254567227075,
+          "output_share": 0.2746157162834312,
+          "co2e_share": 0.2171422975461376,
+          "energy_spend_share_of_output_pooled": 0.03766085783726691,
+          "energy_spend_share_of_output_median": 0.01879996657661767
+        },
+        {
+          "band": "1000+",
+          "factories": 2299,
+          "intensity_median": 18.94637382883142,
+          "intensity_q25": 7.252629906398662,
+          "intensity_q75": 49.39752172409935,
+          "intensity_pooled": 65.9266168950437,
+          "output_share": 0.5677765172046967,
+          "co2e_share": 0.6962637221966566,
+          "energy_spend_share_of_output_pooled": 0.04075194135210444,
+          "energy_spend_share_of_output_median": 0.02180169718108581
+        }
+      ],
+      "coverage": [
+        {
+          "class": "small",
+          "untracked_share_pooled": 0.19349059568551347,
+          "untracked_share_median": 0.12807972046072214
+        },
+        {
+          "class": "medium",
+          "untracked_share_pooled": 0.19281933705598503,
+          "untracked_share_median": 0.14698594529933048
+        },
+        {
+          "class": "large",
+          "untracked_share_pooled": 0.19890966315440595,
+          "untracked_share_median": 0.1398181766962713
+        }
+      ],
+      "headroom_median": {
+        "benchmark_quantile": 0.5,
+        "factories": 48344,
+        "industries": 31,
+        "excess_share_all": 0.7471303171306997,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19740,
+            "share_above_benchmark": 0.5084093211752786,
+            "excess_share_of_emissions": 0.5972070823094643,
+            "excess_t": 4359462.825683834
+          },
+          {
+            "class": "medium",
+            "factories": 16864,
+            "share_above_benchmark": 0.49258776091081596,
+            "excess_share_of_emissions": 0.5761285836181407,
+            "excess_t": 23942140.654113784
+          },
+          {
+            "class": "large",
+            "factories": 11740,
+            "share_above_benchmark": 0.49599659284497444,
+            "excess_share_of_emissions": 0.7630431032757067,
+            "excess_t": 393236976.51184106
+          }
+        ]
+      },
+      "headroom_q25": {
+        "benchmark_quantile": 0.25,
+        "factories": 48344,
+        "industries": 31,
+        "excess_share_all": 0.8835216408877755,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19740,
+            "share_above_benchmark": 0.7441742654508612,
+            "excess_share_of_emissions": 0.7905249744924172,
+            "excess_t": 5770635.24723665
+          },
+          {
+            "class": "medium",
+            "factories": 16864,
+            "share_above_benchmark": 0.7470944022770398,
+            "excess_share_of_emissions": 0.7784735417404134,
+            "excess_t": 32350977.82304899
+          },
+          {
+            "class": "large",
+            "factories": 11740,
+            "share_above_benchmark": 0.7629471890971039,
+            "excess_share_of_emissions": 0.8933097366886076,
+            "excess_t": 460370349.24498844
+          }
+        ]
+      },
+      "sensitivity": {
+        "E1_electricity_only": {
+          "factories": 48253,
+          "small_vs_large": {
+            "ratio": 1.2022006877516083,
+            "ci95": [
+              1.0759467201102724,
+              1.3403281160883405
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.8923968976100859,
+            "ci95": [
+              0.7848091979825548,
+              0.9768874806423155
+            ],
+            "draws": 1000
+          },
+          "verdict": "supported"
+        },
+        "E2_untracked_below_10pct": {
+          "factories": 20888,
+          "small_vs_large": {
+            "ratio": 1.0095536299695267,
+            "ci95": [
+              0.8894624748069031,
+              1.1613972831251502
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.9995339648627187,
+            "ci95": [
+              0.8859533291350716,
+              1.1513929520410098
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E3_trim_1pct_tails": {
+          "factories": 47398,
+          "small_vs_large": {
+            "ratio": 1.0097541624165287,
+            "ci95": [
+              0.9046845603577847,
+              1.1095782243351344
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 1.0058065066376236,
+            "ci95": [
+              0.8988228169196234,
+              1.1420874215065797
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E4_multiplier_weighted": {
+          "factories": 48366,
+          "small_vs_large": {
+            "ratio": 1.0284386233741174,
+            "ci95": [
+              0.8872891614659181,
+              1.1844523926409571
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.9841633183608395,
+            "ci95": [
+              0.8502082939091409,
+              1.1799200170826754
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        }
+      }
+    },
+    "2023-24": {
+      "round": "2023-24",
+      "data_log": {
+        "factories in file": 68641,
+        "open factories": 57274,
+        "open with persons recorded": 57274,
+        "dropped: industry code unusable": 0,
+        "with output value": 49623,
+        "tracked records dropped: unit not convertible": 0,
+        "with a tracked input (population)": 49191,
+        "factories: small": 19744,
+        "factories: medium": 17044,
+        "factories: large": 12403,
+        "states": 36,
+        "industry divisions": 36
+      },
+      "h_s1": {
+        "small_vs_large": {
+          "ratio": 1.0463006001208544,
+          "ci95": [
+            0.9401587276106758,
+            1.1573911010019562
+          ],
+          "draws": 1000
+        },
+        "medium_vs_large": {
+          "ratio": 0.9995068510668083,
+          "ci95": [
+            0.8986308972862164,
+            1.1527694900291103
+          ],
+          "draws": 1000
+        },
+        "verdict": "unresolved"
+      },
+      "by_class": [
+        {
+          "class": "small",
+          "factories": 19744,
+          "intensity_median": 18.564850955372833,
+          "intensity_q25": 6.999096018318368,
+          "intensity_q75": 50.84579906630479,
+          "intensity_pooled": 26.49890657000552,
+          "output_share": 0.026261848636856232,
+          "co2e_share": 0.0138373037852875,
+          "energy_spend_share_of_output_pooled": 0.029178485426550212,
+          "energy_spend_share_of_output_median": 0.021857226275260613
+        },
+        {
+          "class": "medium",
+          "factories": 17044,
+          "intensity_median": 16.657540696146953,
+          "intensity_q25": 6.569047892333748,
+          "intensity_q75": 46.88652180262562,
+          "intensity_pooled": 29.733291869306335,
+          "output_share": 0.12912338857866193,
+          "co2e_share": 0.07633894196726351,
+          "energy_spend_share_of_output_pooled": 0.029682570573992068,
+          "energy_spend_share_of_output_median": 0.020134409641965
+        },
+        {
+          "class": "large",
+          "factories": 12403,
+          "intensity_median": 16.775475125326125,
+          "intensity_q25": 6.799142163046027,
+          "intensity_q75": 41.72745962767985,
+          "intensity_pooled": 54.175181582443145,
+          "output_share": 0.8446147627844819,
+          "co2e_share": 0.9098237542474489,
+          "energy_spend_share_of_output_pooled": 0.038068507466506016,
+          "energy_spend_share_of_output_median": 0.019841653026125745
+        }
+      ],
+      "by_band": [
+        {
+          "band": "1-50",
+          "factories": 19744,
+          "intensity_median": 18.564850955372833,
+          "intensity_q25": 6.999096018318368,
+          "intensity_q75": 50.84579906630479,
+          "intensity_pooled": 26.49890657000552,
+          "output_share": 0.026261848636856232,
+          "co2e_share": 0.0138373037852875,
+          "energy_spend_share_of_output_pooled": 0.029178485426550212,
+          "energy_spend_share_of_output_median": 0.021857226275260613
+        },
+        {
+          "band": "51-100",
+          "factories": 5867,
+          "intensity_median": 17.703659777280453,
+          "intensity_q25": 6.5439895508895045,
+          "intensity_q75": 55.67609306067217,
+          "intensity_pooled": 29.71755241712072,
+          "output_share": 0.022647785500980754,
+          "co2e_share": 0.013382492488983365,
+          "energy_spend_share_of_output_pooled": 0.03127069438660901,
+          "energy_spend_share_of_output_median": 0.021399301349714482
+        },
+        {
+          "band": "101-249",
+          "factories": 11177,
+          "intensity_median": 16.200418815806323,
+          "intensity_q25": 6.582488037607562,
+          "intensity_q75": 43.4531885435237,
+          "intensity_pooled": 29.736639713570177,
+          "output_share": 0.10647560307768117,
+          "co2e_share": 0.06295644947828015,
+          "energy_spend_share_of_output_pooled": 0.029344770304094485,
+          "energy_spend_share_of_output_median": 0.019666062869042284
+        },
+        {
+          "band": "250-999",
+          "factories": 9974,
+          "intensity_median": 16.512074452685546,
+          "intensity_q25": 6.76559218750021,
+          "intensity_q75": 41.04684208573711,
+          "intensity_pooled": 38.76610929966278,
+          "output_share": 0.29236287874577194,
+          "co2e_share": 0.22535784092279237,
+          "energy_spend_share_of_output_pooled": 0.035562908686077,
+          "energy_spend_share_of_output_median": 0.01951614884773705
+        },
+        {
+          "band": "1000+",
+          "factories": 2429,
+          "intensity_median": 18.311271080282737,
+          "intensity_q25": 6.939121748101669,
+          "intensity_q75": 45.222269945264244,
+          "intensity_pooled": 62.332764854860855,
+          "output_share": 0.5522518840387098,
+          "co2e_share": 0.6844659133246564,
+          "energy_spend_share_of_output_pooled": 0.03939497477897747,
+          "energy_spend_share_of_output_median": 0.021737419184736494
+        }
+      ],
+      "coverage": [
+        {
+          "class": "small",
+          "untracked_share_pooled": 0.19087923391573536,
+          "untracked_share_median": 0.11914512690257556
+        },
+        {
+          "class": "medium",
+          "untracked_share_pooled": 0.17612109353976466,
+          "untracked_share_median": 0.13907934128941707
+        },
+        {
+          "class": "large",
+          "untracked_share_pooled": 0.1934281118848908,
+          "untracked_share_median": 0.12670472016336512
+        }
+      ],
+      "headroom_median": {
+        "benchmark_quantile": 0.5,
+        "factories": 49174,
+        "industries": 32,
+        "excess_share_all": 0.7244496515336938,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19733,
+            "share_above_benchmark": 0.5108194395175594,
+            "excess_share_of_emissions": 0.5896427059706513,
+            "excess_t": 4318480.510612052
+          },
+          {
+            "class": "medium",
+            "factories": 17041,
+            "share_above_benchmark": 0.48876239657297105,
+            "excess_share_of_emissions": 0.5704927694801591,
+            "excess_t": 23054001.08819578
+          },
+          {
+            "class": "large",
+            "factories": 12400,
+            "share_above_benchmark": 0.4975,
+            "excess_share_of_emissions": 0.7394173395099842,
+            "excess_t": 356121945.6028246
+          }
+        ]
+      },
+      "headroom_q25": {
+        "benchmark_quantile": 0.25,
+        "factories": 49174,
+        "industries": 32,
+        "excess_share_all": 0.8720957202471591,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19733,
+            "share_above_benchmark": 0.7455024578117874,
+            "excess_share_of_emissions": 0.7842346892422514,
+            "excess_t": 5743651.514629489
+          },
+          {
+            "class": "medium",
+            "factories": 17041,
+            "share_above_benchmark": 0.7453787923243941,
+            "excess_share_of_emissions": 0.7737696695158033,
+            "excess_t": 31268558.967513107
+          },
+          {
+            "class": "large",
+            "factories": 12400,
+            "share_above_benchmark": 0.7625806451612903,
+            "excess_share_of_emissions": 0.8816818226768054,
+            "excess_t": 424640090.6724596
+          }
+        ]
+      },
+      "sensitivity": {
+        "E1_electricity_only": {
+          "factories": 49095,
+          "small_vs_large": {
+            "ratio": 1.2163260101218287,
+            "ci95": [
+              1.1062559507131455,
+              1.3446028077192123
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.8935593121488721,
+            "ci95": [
+              0.7982406950023961,
+              0.9787718784369728
+            ],
+            "draws": 1000
+          },
+          "verdict": "supported"
+        },
+        "E2_untracked_below_10pct": {
+          "factories": 22122,
+          "small_vs_large": {
+            "ratio": 1.0661237153739946,
+            "ci95": [
+              0.9531535710417953,
+              1.1990529975431912
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.9962644161016327,
+            "ci95": [
+              0.8942857252510553,
+              1.135012830202652
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E3_trim_1pct_tails": {
+          "factories": 48207,
+          "small_vs_large": {
+            "ratio": 1.027757234440075,
+            "ci95": [
+              0.9402412360678214,
+              1.1229206080666674
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 1.0085404746084208,
+            "ci95": [
+              0.9054492548770882,
+              1.155795372134455
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E4_multiplier_weighted": {
+          "factories": 49191,
+          "small_vs_large": {
+            "ratio": 1.041679912820328,
+            "ci95": [
+              0.9276118045152933,
+              1.1780028915363407
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.9661452711112375,
+            "ci95": [
+              0.8702154309604974,
+              1.1352172956466486
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        }
+      }
+    },
+    "2024-25": {
+      "round": "2024-25",
+      "data_log": {
+        "factories in file": 71134,
+        "open factories": 59205,
+        "open with persons recorded": 59205,
+        "dropped: industry code unusable": 0,
+        "with output value": 51136,
+        "tracked records dropped: unit not convertible": 0,
+        "with a tracked input (population)": 50721,
+        "factories: small": 19817,
+        "factories: medium": 17720,
+        "factories: large": 13184,
+        "states": 36,
+        "industry divisions": 38
+      },
+      "h_s1": {
+        "small_vs_large": {
+          "ratio": 0.9986253814092451,
+          "ci95": [
+            0.899029799731384,
+            1.1060392842100035
+          ],
+          "draws": 1000
+        },
+        "medium_vs_large": {
+          "ratio": 0.9736305239890105,
+          "ci95": [
+            0.8817343921457024,
+            1.1129320213808551
+          ],
+          "draws": 1000
+        },
+        "verdict": "unresolved"
+      },
+      "by_class": [
+        {
+          "class": "small",
+          "factories": 19817,
+          "intensity_median": 16.89752462509097,
+          "intensity_q25": 6.465471293439884,
+          "intensity_q75": 46.308546055943054,
+          "intensity_pooled": 24.750400180776445,
+          "output_share": 0.024947599131106106,
+          "co2e_share": 0.013147829729020247,
+          "energy_spend_share_of_output_pooled": 0.0270052471108148,
+          "energy_spend_share_of_output_median": 0.020296762977125443
+        },
+        {
+          "class": "medium",
+          "factories": 17720,
+          "intensity_median": 15.624601425345563,
+          "intensity_q25": 6.0950857417113555,
+          "intensity_q75": 43.77518211677184,
+          "intensity_pooled": 28.945216311523748,
+          "output_share": 0.12918370524492648,
+          "co2e_share": 0.07962099950361207,
+          "energy_spend_share_of_output_pooled": 0.029356180828941605,
+          "energy_spend_share_of_output_median": 0.01945263336133799
+        },
+        {
+          "class": "large",
+          "factories": 13184,
+          "intensity_median": 15.989534219797198,
+          "intensity_q25": 6.53473606971718,
+          "intensity_q75": 39.16546139754914,
+          "intensity_pooled": 50.369996638876685,
+          "output_share": 0.8458686956239674,
+          "co2e_share": 0.9072311707673679,
+          "energy_spend_share_of_output_pooled": 0.03472314406222435,
+          "energy_spend_share_of_output_median": 0.019335060377384562
+        }
+      ],
+      "by_band": [
+        {
+          "band": "1-50",
+          "factories": 19817,
+          "intensity_median": 16.89752462509097,
+          "intensity_q25": 6.465471293439884,
+          "intensity_q75": 46.308546055943054,
+          "intensity_pooled": 24.750400180776445,
+          "output_share": 0.024947599131106106,
+          "co2e_share": 0.013147829729020247,
+          "energy_spend_share_of_output_pooled": 0.0270052471108148,
+          "energy_spend_share_of_output_median": 0.020296762977125443
+        },
+        {
+          "band": "51-100",
+          "factories": 6220,
+          "intensity_median": 16.09893113772849,
+          "intensity_q25": 5.983003929860068,
+          "intensity_q75": 48.22112428740961,
+          "intensity_pooled": 27.056287007675856,
+          "output_share": 0.02569310403046389,
+          "co2e_share": 0.014802254310803491,
+          "energy_spend_share_of_output_pooled": 0.028121522964604764,
+          "energy_spend_share_of_output_median": 0.01995102326838146
+        },
+        {
+          "band": "101-249",
+          "factories": 11500,
+          "intensity_median": 15.47209975592706,
+          "intensity_q25": 6.144484122215693,
+          "intensity_q75": 41.65572980035264,
+          "intensity_pooled": 29.41417152620438,
+          "output_share": 0.10349060121446257,
+          "co2e_share": 0.06481874519280857,
+          "energy_spend_share_of_output_pooled": 0.029662703281977697,
+          "energy_spend_share_of_output_median": 0.019258349761132443
+        },
+        {
+          "band": "250-999",
+          "factories": 10510,
+          "intensity_median": 15.678751608635933,
+          "intensity_q25": 6.530888004799161,
+          "intensity_q75": 38.3874835969419,
+          "intensity_pooled": 35.36436353777774,
+          "output_share": 0.29457130148969723,
+          "co2e_share": 0.22181931957479428,
+          "energy_spend_share_of_output_pooled": 0.03249100501581286,
+          "energy_spend_share_of_output_median": 0.019029670953967612
+        },
+        {
+          "band": "1000+",
+          "factories": 2674,
+          "intensity_median": 17.305356838505674,
+          "intensity_q25": 6.55727092850908,
+          "intensity_q75": 42.07143764494236,
+          "intensity_pooled": 58.3878630741224,
+          "output_share": 0.5512973941342701,
+          "co2e_share": 0.6854118511925735,
+          "energy_spend_share_of_output_pooled": 0.035915829010499764,
+          "energy_spend_share_of_output_median": 0.021001901806479935
+        }
+      ],
+      "coverage": [
+        {
+          "class": "small",
+          "untracked_share_pooled": 0.1860169353036309,
+          "untracked_share_median": 0.11658448986489284
+        },
+        {
+          "class": "medium",
+          "untracked_share_pooled": 0.16557798067313473,
+          "untracked_share_median": 0.125
+        },
+        {
+          "class": "large",
+          "untracked_share_pooled": 0.20018239092883292,
+          "untracked_share_median": 0.1132501160851733
+        }
+      ],
+      "headroom_median": {
+        "benchmark_quantile": 0.5,
+        "factories": 50704,
+        "industries": 32,
+        "excess_share_all": 0.7298935049392917,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19802,
+            "share_above_benchmark": 0.5063124936875063,
+            "excess_share_of_emissions": 0.5980442377894638,
+            "excess_t": 4158304.160391516
+          },
+          {
+            "class": "medium",
+            "factories": 17719,
+            "share_above_benchmark": 0.4924657147694565,
+            "excess_share_of_emissions": 0.589020888724261,
+            "excess_t": 24807884.049271017
+          },
+          {
+            "class": "large",
+            "factories": 13183,
+            "share_above_benchmark": 0.4999620723659258,
+            "excess_share_of_emissions": 0.7441671565804953,
+            "excess_t": 357125763.91347253
+          }
+        ]
+      },
+      "headroom_q25": {
+        "benchmark_quantile": 0.25,
+        "factories": 50704,
+        "industries": 32,
+        "excess_share_all": 0.8727860770085524,
+        "by_class": [
+          {
+            "class": "small",
+            "factories": 19802,
+            "share_above_benchmark": 0.7426522573477427,
+            "excess_share_of_emissions": 0.7854027322582621,
+            "excess_t": 5461039.907690143
+          },
+          {
+            "class": "medium",
+            "factories": 17719,
+            "share_above_benchmark": 0.7447937242508043,
+            "excess_share_of_emissions": 0.7860920880877649,
+            "excess_t": 33107962.292420104
+          },
+          {
+            "class": "large",
+            "factories": 13183,
+            "share_above_benchmark": 0.7670484715163468,
+            "excess_share_of_emissions": 0.8816606262900801,
+            "excess_t": 423108869.9521466
+          }
+        ]
+      },
+      "sensitivity": {
+        "E1_electricity_only": {
+          "factories": 50628,
+          "small_vs_large": {
+            "ratio": 1.155862741732333,
+            "ci95": [
+              1.0531596949937891,
+              1.2813646023235086
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.8979934740676173,
+            "ci95": [
+              0.8153958036569084,
+              0.9752243094990966
+            ],
+            "draws": 1000
+          },
+          "verdict": "supported"
+        },
+        "E2_untracked_below_10pct": {
+          "factories": 23499,
+          "small_vs_large": {
+            "ratio": 1.0744968493166918,
+            "ci95": [
+              0.9627335768544446,
+              1.2044366608537798
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 1.012334217987401,
+            "ci95": [
+              0.9086172823813798,
+              1.1453044548562399
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E3_trim_1pct_tails": {
+          "factories": 49705,
+          "small_vs_large": {
+            "ratio": 0.992837014500982,
+            "ci95": [
+              0.8981367838240751,
+              1.0942384822026239
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.9916262203767994,
+            "ci95": [
+              0.9004716673069142,
+              1.132201020394285
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        },
+        "E4_multiplier_weighted": {
+          "factories": 50721,
+          "small_vs_large": {
+            "ratio": 0.9910904763407654,
+            "ci95": [
+              0.8689275789998614,
+              1.1258263315008983
+            ],
+            "draws": 1000
+          },
+          "medium_vs_large": {
+            "ratio": 0.973799972941607,
+            "ci95": [
+              0.8747465794754822,
+              1.117820582092089
+            ],
+            "draws": 1000
+          },
+          "verdict": "unresolved"
+        }
+      }
+    }
+  }
+}

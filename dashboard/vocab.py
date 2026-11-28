@@ -13,7 +13,7 @@ import re
 from typing import Final
 
 PAPER_PAGES: Final = ("Overview", "Related work", "System", "Data and method")
-RESULT_PAGES: Final = ("Proxy errors", "Hypotheses", "Ranges", "Robustness")
+RESULT_PAGES: Final = ("Size and intensity", "Within industry", "Benchmark headroom")
 TAKEAWAY_PAGES: Final = ("Lessons and limits",)
 REFERENCE_PAGES: Final = ("References",)
 PAGES: Final = PAPER_PAGES + RESULT_PAGES + TAKEAWAY_PAGES + REFERENCE_PAGES
@@ -27,13 +27,12 @@ LEGACY_PAGES: Final = LEGACY_UNIT_PAGES + LEGACY_REFERENCE_PAGES
 PAGE_NOTES: Final = {
     "Overview": "The question, the answer and the headline numbers",
     "Related work": "What exists and what is missing",
-    "System": "How the system labels and combines inputs",
-    "Data and method": "The survey data and how the guesses were tested",
-    "Proxy errors": "How far each kind of guess is off",
-    "Hypotheses": "The five tests, round by round",
-    "Ranges": "Per-fuel ranges tested on other rounds",
-    "Robustness": "Other settings and survey editing",
-    "Lessons and limits": "What to build, and what is not shown",
+    "System": "How the system benchmarks a factory against its industry",
+    "Data and method": "The survey data and the test fixed in advance",
+    "Size and intensity": "Emissions per rupee by factory size",
+    "Within industry": "Small against large in the same industry",
+    "Benchmark headroom": "How much emission lies above the industry benchmark",
+    "Lessons and limits": "What the results say, what to build, what is not shown",
     "References": "Sources cited in the paper",
     "Data entry": "Enter a month of energy, fuel and cost data",
     "Summary": "Total emissions and how far to believe them",

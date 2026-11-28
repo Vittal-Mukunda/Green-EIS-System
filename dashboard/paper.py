@@ -2,43 +2,47 @@
 
 Every number here is copied from the paper, not recomputed; `tests/test_paper_site.py` checks that each
 number in this file appears in main.tex. Change a number here only after it changes in the paper.
+Ratios are kept as strings so that they print exactly as in the paper (1.00, not 1.0).
 Wording is kept as short and plain as the paper allows.
 """
 
 from __future__ import annotations
 
-TITLE = "Trusting guessed numbers"
+TITLE = "Do small factories emit more per rupee?"
 SUBTITLE = (
-    "Calibrating data-provenance labels in an emissions information system, with evidence from small "
-    "registered factories in India"
+    "Factory size, emission intensity and the case for an emissions information system in Indian "
+    "manufacturing"
 )
 AUTHORS = "Vittal Mukunda, Vel Varadan, Srujan N, Lavanya LB · RV College of Engineering, Bengaluru"
 
 # ---- Overview ------------------------------------------------------------------------------------
 QUESTION = (
-    "Each input is labelled measured, estimated or default, and each label carries a range. "
-    "Do the labels predict real error? What ranges should they carry? Which input should be fixed first?"
+    "Within the same industry, do small factories emit more per rupee of output than large ones? And how "
+    "much emission lies above each industry's benchmark, the gap an information system would show?"
 )
 SCOPE = (
-    "About 24,000 registered factories of at most 50 persons per round, from three rounds of India's Annual "
-    "Survey of Industries (2022-23 to 2024-25). Electricity, coal and gas. Reported, not metered, quantities. "
-    "Metered data and liquid fuels are untested."
+    "About 48,000 to 51,000 open registered factories per round, from three rounds of India's Annual Survey "
+    "of Industries (2022-23 to 2024-25). Purchased electricity, coal and gas. Reported, not metered, "
+    "quantities. Liquid fuels and own generation are left out."
 )
 HEADLINE = [
-    ("Estimated values", "6%", "median error, electricity (17-19% coal, LPG)"),
-    ("Default values", "74-89%", "median error"),
-    ("Assumed ranges", "78%", "of cases covered, target 90%"),
-    ("Fitted ranges", "88-91%", "covered in the other two rounds"),
-    ("Largest source", "96-97%", "still largest from bills alone"),
+    ("All industries pooled", "2x", "large vs small: 50-58 against 25-28 t per Rs crore"),
+    ("Same industry", "1.00-1.05", "small vs large ratio; interval contains 1 every round"),
+    ("Electricity only", "16-22%", "more per rupee in small factories"),
+    ("Above industry median", "74-76%", "of large factories' emissions"),
+    ("Large factories", "91%", "of tracked emissions"),
 ]
 ANSWER = (
-    "Labels are a sensible way to be honest about data quality, but their ranges must be set per fuel and "
-    "tested on data. Ranges fitted on one round held in the round before and after; the assumed ranges did not."
+    "No. Within an industry, small factories emit about as much per rupee as large ones; the pooled doubling "
+    "is industry mix. The spread among peers is far larger than any size effect, and most of the emission "
+    "above the industry median is in large factories."
 )
 CONTRIBUTIONS = [
-    "A system design where every input carries a data class, and the footprint carries a trust index and a range.",
-    "Per-fuel error ranges for two simple gap-filling rules, fitted on one round and tested on two others.",
-    "Design lessons from an analysis fixed in advance and repeated unchanged on three rounds.",
+    "A test, fixed in advance and run on three rounds, of whether small factories are more emission-intensive "
+    "than large ones in the same industry.",
+    "Benchmark headroom by size class: how many factories sit above their industry's benchmark, and how much "
+    "of the emissions lies above it.",
+    "An information-system design that reports each factory's intensity, its industry benchmark and its excess.",
 ]
 
 # ---- Related work --------------------------------------------------------------------------------
@@ -47,59 +51,55 @@ CONTEXT = [
     ("MSME audit", "66 units", "unit data kept confidential"),
 ]
 STREAMS = [
-    ("National estimates", "Sector emissions", "No checkable factory data"),
-    ("Audits", "Measured data for chosen plants", "Costly, selective, can be biased"),
+    ("National estimates", "Top-down sector emissions", "No factory-level figure"),
+    ("Audits", "Measured data for chosen units", "Unit data confidential; can be biased"),
     (
-        "Gap-filling rules",
-        "Ways to estimate a missing quantity",
-        "Their error per fuel in small Indian factories",
+        "Plant intensity from ASI",
+        "CO2 intensity across space and with foreign investment",
+        "Size within an industry",
     ),
     (
-        "Labels and uncertainty",
-        "Scores, data-based factors, propagation rules",
-        "Whether ranges match real error out of sample",
+        "SME energy efficiency",
+        "Barriers, drivers, management practices",
+        "Intensity by size in Indian data",
     ),
-    ("Corporate accounting", "Firm data incomplete or inconsistent", "Ranges for a guessed input"),
-]
-CLOSEST = "Closest work: Ciroth et al. (2016), who also set quality-based uncertainty from data. We differ in three ways:"
-DIFFERENCES = [
-    "We measure error, not spread: each guess is compared with the same factory's reported quantity.",
-    "We fit the 5th and 95th percentiles directly, not a lognormal.",
-    "We test the ranges on other survey rounds.",
+    ("Energy benchmarking", "Comparing a plant with comparable plants", "Headroom by size class"),
+    (
+        "Corporate carbon data",
+        "Incomplete or inconsistent firm data",
+        "What a peer comparison would show",
+    ),
 ]
 SEARCH_NOTE = (
-    "We found no study that does this for small Indian factories. Search: about 35 queries, not a "
-    "systematic review."
+    "We found no study that tests, within industries and over several rounds, whether small Indian factories "
+    "emit more per rupee than large ones. Search on Crossref and OpenAlex, not a systematic review."
 )
 
 # ---- System --------------------------------------------------------------------------------------
 PIPELINE = [
-    "Input records: quantity, unit and data class (meter, bill or typical value)",
+    "Input records: quantity, unit and data class; output value of the period",
     "Factor library (value, unit, source, year) and a decimal engine give tCO2e per input",
-    "Footprint with a trust index T and a range U, from the classes",
-    "Hotspots and cost link, what-if, recommendations, one-page report",
+    "Intensity I = E / Y against the industry benchmark B",
+    "Excess max(0, E - B·Y), hotspots and cost link, what-if, one-page report",
 ]
-FORMULA_T = r"T = \frac{1}{E}\sum_i E_i\, s_{c(i)}"
-FORMULA_U = r"U = \frac{1}{E}\sqrt{\sum_i \left(E_i\, u_{c(i)}\right)^2} \qquad \text{reported as } E(1 \pm U)"
+FORMULA_X = r"X = \max\left(0,\; E - B\,Y\right)"
 FORMULA_NOTE = (
-    "E_i: emissions of input i. s: score and u: range of its class. U is the IPCC simple rule for a sum; it "
-    "assumes uncorrelated errors under about 30% of the mean, which does not hold well here."
+    "E: the factory's emissions from tracked inputs. Y: its output in Rs crore. B: the benchmark intensity of "
+    "its industry, the median or the stricter 25th percentile."
 )
-CLASSES = [
-    ("Measured", "1.0", "±5%"),
-    ("Estimated", "0.6", "±25%"),
-    ("Default", "0.3", "±50%"),
-]
-CLASSES_NOTE = "Design choices, not calibrated. The paper tests the ranges."
+EXCESS_NOTE = (
+    "The excess is a gap to peers, not a measured saving: it says where to look, not what can be cut. "
+    "In the paper it is computed on the survey data; the data-entry interface does not yet show it."
+)
 FACTORS = [
     ("Grid electricity", "0.727 tCO2/MWh", "CEA, 2023-24, used for all three rounds"),
     ("Methane (CH4)", "28", "100-year warming potential"),
     ("Nitrous oxide (N2O)", "265", "100-year warming potential"),
 ]
 CHECKS = [
-    ("Worked example", "38.97 tCO2e", "trust index 0.72, range ±12.9%"),
+    ("Worked example", "38.97 tCO2e", "four inputs, hand-calculated"),
     ("CSTEP table rebuilt", "43 of 56", "cells match"),
-    ("Flagged, not corrected", "13", "furnace oil from 2012-13, naphtha all years, LPG 2015-16"),
+    ("Flagged, not corrected", "13", "cells that differ"),
 ]
 NOT_TESTED = (
     "Hotspots, cost link, what-if and recommendations are not evaluated, and no user study was run. "
@@ -109,214 +109,171 @@ NOT_TESTED = (
 # ---- Data and method -----------------------------------------------------------------------------
 ROUNDS = ("2022-23", "2023-24", "2024-25")
 SAMPLE = [
-    ("Small factories", "24,350", "24,517", "24,866"),
-    ("With 1+ usable input", "23,979", "24,154", "24,479"),
-    ("With 2+ usable inputs", "2,438", "2,442", "2,257"),
-    ("Electricity records", "23,928", "24,107", "24,431"),
-    ("Coal records", "1,036", "978", "895"),
-    ("Gas (as LPG) records", "1,544", "1,579", "1,461"),
+    ("All factories", "48,366", "49,191", "50,721"),
+    ("Small (up to 50 persons)", "19,755", "19,744", "19,817"),
+    ("Medium (51-249)", "16,867", "17,044", "17,720"),
+    ("Large (250 or more)", "11,744", "12,403", "13,184"),
+    ("Industry divisions", "36", "36", "38"),
     ("States", "35", "36", "36"),
 ]
 DATA_NOTES = [
-    "Open factories, at most 50 persons. Survey weights ignored.",
-    "The reference is what the factory reported, not a metered value.",
-    "Coal includes coke and charcoal; gas includes biogas and is read as LPG. Other fuels have no usable quantity.",
+    "Open factories with output and at least one of purchased electricity, coal or gas. Survey weights "
+    "ignored in the main run.",
+    "Quantities are what the factory reported, not metered values. Gas is read as LPG.",
+    "Petrol, diesel, furnace oil, other fuels and own-generated electricity have no usable quantity and are "
+    "left out.",
 ]
-RULES = [
-    ("Estimated", "Spend ÷ median price paid by other factories in the same state"),
-    ("Default", "Median quantity per person in the same industry × the factory's persons"),
+METHOD = [
+    ("Intensity", "tCO2e per Rs crore of output value"),
+    ("Test", "ln(intensity) on size class, with industry fixed effects; ratio of small to large"),
+    ("Interval", "Bootstrap resampling states, 1,000 draws"),
+    (
+        "Decision",
+        "Supported if the interval is above 1, contradicted if below 1, otherwise unresolved",
+    ),
+    ("Headroom", "Industries with at least 10 factories; benchmark = median or 25th percentile"),
 ]
-RULES_NOTE = "Both leave the factory out and need at least four others. Error = (guess - reported) ÷ reported."
-PROFILES = [
-    ("Bills only", "Electricity measured, fuels estimated"),
-    ("Invoices main", "Electricity and largest fuel measured, others estimated"),
-    ("Random mix", "Measured, estimated or default with chance 0.4, 0.4, 0.2"),
-    ("Minimal", "Everything default"),
-]
-PROFILES_NOTE = (
-    "Simulated behaviour, not observed owners. Each assumed ±range is read as a 90% interval."
+METHOD_NOTE = (
+    "The hypothesis, its decision rule and four sensitivity runs were fixed before any figure for factories "
+    "above 50 persons was computed."
 )
-TESTING = [
-    "Five hypotheses, each with a fail condition, fixed before the first run.",
-    "Intervals: bootstrap resampling states, 1,000 draws. p-values Holm-adjusted.",
-    "Ranges: 5th to 95th percentile of reported ÷ guess, fitted on 2023-24, applied unchanged to the other "
-    "rounds. A cell passes if coverage is 85-95% on at least 100 records.",
-    "Nothing was changed after results were seen.",
+
+# ---- Size and intensity (Table II, 2024-25) ------------------------------------------------------
+BANDS = [
+    # persons, factories, median, IQR, pooled, output share, emission share
+    ("1-50", "19,817", "16.9", "6.5-46.3", "24.8", "2.5%", "1.3%"),
+    ("51-100", "6,220", "16.1", "6.0-48.2", "27.1", "2.6%", "1.5%"),
+    ("101-249", "11,500", "15.5", "6.1-41.7", "29.4", "10.3%", "6.5%"),
+    ("250-999", "10,510", "15.7", "6.5-38.4", "35.4", "29.5%", "22.2%"),
+    ("1,000+", "2,674", "17.3", "6.6-42.1", "58.4", "55.1%", "68.5%"),
+]
+BANDS_SUMMARY = (
+    "Pooled intensity roughly doubles from small to large factories (25-28 against 50-58 t per Rs crore over "
+    "the three rounds). The median factory shows no such rise."
+)
+BANDS_NOTES = [
+    "Pooled = total emissions ÷ total output. The largest plants drive it: factories of 1,000+ persons give "
+    "55-57% of output and 68-70% of tracked emissions.",
+    "Large factories: 84-85% of output and 91% of tracked emissions. Small: 2.5-2.6% of output and 1.3-1.4% "
+    "of emissions.",
+    "Medians in the three rounds: 16.9-18.6 small, 15.6-16.7 medium, 16.0-16.8 large.",
 ]
 
-# ---- Proxy errors (Table III, 2024-25) --------------------------------------------------------------
-FUELS = ("Electricity", "Coal", "LPG")
-ERRORS = [
-    # fuel, records, estimated median, estimated 90th pct, default median, default 90th pct
-    ("Electricity", "24,431", 5.8, 18.5, 73.6, 574),
-    ("Coal", "895", 17.3, 66.3, 77.4, 917),
-    ("LPG", "1,461", 18.8, 59.7, 86.7, 1592),
+# ---- Within industry (Table III) -----------------------------------------------------------------
+RATIOS = [
+    # run, then (ratio, low, high) for each round
+    ("Main", ("1.02", "0.89", "1.15"), ("1.05", "0.94", "1.16"), ("1.00", "0.90", "1.11")),
+    (
+        "E1 electricity only",
+        ("1.20", "1.08", "1.34"),
+        ("1.22", "1.11", "1.35"),
+        ("1.16", "1.05", "1.28"),
+    ),
+    (
+        "E2 untracked under 10%",
+        ("1.01", "0.89", "1.16"),
+        ("1.07", "0.95", "1.20"),
+        ("1.07", "0.96", "1.20"),
+    ),
+    (
+        "E3 trim 1% tails",
+        ("1.01", "0.91", "1.11"),
+        ("1.03", "0.94", "1.12"),
+        ("0.99", "0.90", "1.09"),
+    ),
+    (
+        "E4 survey weights",
+        ("1.03", "0.89", "1.18"),
+        ("1.04", "0.93", "1.18"),
+        ("0.99", "0.87", "1.13"),
+    ),
+    (
+        "Medium vs large",
+        ("0.99", "0.88", "1.14"),
+        ("1.00", "0.90", "1.15"),
+        ("0.97", "0.88", "1.11"),
+    ),
 ]
-ERRORS_OTHER = (
-    "Other rounds are within 3 points at the median: estimated 5.7-5.9% electricity, 17-18% coal, "
-    "18-19% LPG; default 74%, 77-80%, 87-89%."
+RATIOS_SUMMARY = (
+    "Small factories are 2%, 5% and 0% more intensive than large ones in the same industry, and every interval "
+    "contains 1. The hypothesis is unresolved in all three rounds."
 )
-ERRORS_NOTE = "About 90% of records are electricity, so pooled figures mostly describe electricity."
-
-# ---- Hypotheses (Table IV) -----------------------------------------------------------------------
-HYP_SUMMARY = (
-    "All five passed in every round and in both sensitivity runs (gas read as natural gas; up to 100 persons). "
-    "Holm p = 0.005 in every main run, the floor for 1,000 draws, so read the effect sizes."
-)
-HYPOTHESES = [
-    # id, claim, measure, three rounds
-    (
-        "H1",
-        "Defaults err more than estimates",
-        "Median error, est. / def. (%)",
-        ("6.2 / 75.1", "6.2 / 74.8", "5.9 / 74.4"),
-    ),
-    (
-        "",
-        "",
-        "Paired difference [95% CI]",
-        ("0.66 [0.64, 0.69]", "0.66 [0.64, 0.68]", "0.65 [0.64, 0.67]"),
-    ),
-    (
-        "H2",
-        "Assumed ranges are wrong",
-        "90th pct error, est. / def. (%)",
-        ("21 / 593", "22 / 599", "22 / 617"),
-    ),
-    ("", "", "Coverage of 90% interval (%)", ("78.2", "78.1", "78.3")),
-    (
-        "H3",
-        "Trust index tracks error",
-        "Correlation, pooled / random mix",
-        ("-0.97 / -0.92", "-0.97 / -0.92", "-0.97 / -0.93"),
-    ),
-    ("", "", "2+ inputs: index / default share", ("-0.77 / 0.65", "-0.79 / 0.68", "-0.81 / 0.67")),
-    (
-        "H4",
-        "Largest source stays largest",
-        "Kept, bills only (%) [95% CI]",
-        ("96.7 [95.7, 97.6]", "96.4 [95.4, 97.3]", "96.7 [95.8, 97.6]"),
-    ),
-    ("", "", "Kept, lead under 10 points / other (%)", ("76 / 98", "57 / 98", "67 / 98")),
-    ("", "", "Factories, thin lead / all", ("125 / 2,412", "108 / 2,411", "111 / 2,228")),
-    (
-        "H5",
-        "Fix the largest source first",
-        "Error cut: largest / lowest trust / random",
-        ("0.139 / 0.097 / 0.077", "0.158 / 0.096 / 0.085", "0.128 / 0.039 / 0.069"),
-    ),
-    (
-        "",
-        "",
-        "Margin [95% CI]",
-        ("0.042 [0.015, 0.063]", "0.062 [0.010, 0.088]", "0.059 [0.030, 0.100]"),
-    ),
-    ("", "", "Factories (states)", ("92 (18)", "67 (16)", "49 (13)")),
-]
-HYP_NOTES = [
-    (
-        "H1, H2",
-        "Defaults: 90th-percentile error 593-617% against an assumed 50%. Coverage 78%: 97-98% bills only, 83% random mix, 32% all default.",
-    ),
-    (
-        "H3",
-        "Mostly structural: nine in ten factories have one input. With 2+ inputs the index (-0.77 to -0.81) beats the default share (0.65-0.68). Exploratory.",
-    ),
-    ("H4", "Kept in 96-97%, but only 57-76% when the lead is under ten points."),
-    (
-        "H5",
-        "Largest-first won every round, but on only 49-92 factories, and in effect against a random choice. Suggestive.",
-    ),
+RATIOS_NOTES = [
+    "The intervals rule out a small-factory penalty above about 16% and a large-factory penalty above about 12%.",
+    "Only electricity alone differs: small factories emit 16-22% more per rupee from purchased electricity. "
+    "Large plants may generate part of their own power, which the survey gives without a quantity; untested.",
+    "Untracked fuels take a similar share of energy spend in every class: 18.6-19.3% small, 16.6-19.3% medium, "
+    "19.3-20.0% large.",
 ]
 
-# ---- Ranges (Table V) ----------------------------------------------------------------------------
-RANGES = [
-    # input, fitted range, 2022-23 coverage (CI), 2024-25 coverage (CI), placeholder 2022-23, placeholder 2024-25
-    ("Electricity, estimated", "0.82-1.18", 90.6, "86.8-93.9", 89.6, "85.1-92.9", 95, 95),
-    ("Electricity, default", "0.07-10.1", 90.3, "88.8-91.4", 90.1, "88.6-91.3", 32, 32),
-    ("Coal, estimated", "0.55-1.92", 90.4, "81.8-95.3", 87.9, "80.1-92.9", 63, 63),
-    ("Coal, default", "0.05-12.8", 90.0, "84.3-95.1", 89.4, "83.3-93.3", 27, 30),
-    ("LPG, estimated", "0.59-2.05", 89.3, "81.7-94.2", 90.1, "84.5-93.0", 65, 65),
-    ("LPG, default", "0.03-21.3", 89.2, "85.9-92.7", 89.6, "86.9-92.6", 22, 23),
+# ---- Benchmark headroom (Table IV) ---------------------------------------------------------------
+HEADROOM = [
+    # class, above median, excess at median, above 25th pct, excess at 25th pct
+    ("Small", "51%", "59-60%", "74%", "78-79%"),
+    ("Medium", "49%", "57-59%", "75%", "77-79%"),
+    ("Large", "50%", "74-76%", "76-77%", "88-89%"),
 ]
-RANGES_SUMMARY = (
-    "Fitted on 2023-24 and applied unchanged: all six cells landed within 85-95%. "
-    "The assumed ranges covered 22-65%, except estimated electricity (95%)."
+HEADROOM_SUMMARY = (
+    "In every class about half the factories sit above their industry median. The emission above it is "
+    "59-60% of small factories' total and 74-76% of large factories'. Large factories emit 91% of the total, "
+    "so most of the headroom is there."
 )
-RANGES_NOTES = [
-    "Range = reported ÷ guess holds for 90% of records. Coverage in % with bootstrap 95% interval.",
-    "Electricity and default cells stay in the band in 92-100% of bootstrap draws; estimated coal and LPG in only 80-96%.",
-    "Coal cells rest on 21-28 states.",
-    "Fitted upper ends for estimated coal and LPG (1.92, 2.05) sit below each test round's own 95th percentile (2.11-2.31).",
-]
-
-# ---- Robustness ----------------------------------------------------------------------------------
-SCORES_NOTE = "Other trust scores (1.0/0.8/0.5 and 1.0/0.4/0.1): H2, H4 and H5 unchanged; H3 moves by at most 0.01."
-MULTIPLIERS = [("× 0.5", "71%"), ("× 1", "78%"), ("× 2", "90%"), ("× 3", "92%"), ("× 5", "94-95%")]
-MULTIPLIER_NOTE = (
-    "Doubling reaches 90% on average, but 99% for bills only and 69-70% when everything is default "
-    "(82% even at × 5). One multiplier fixes the average, not the structure."
-)
-DEFAULTS_NOTE = (
-    "Scaling defaults by output or fixed assets instead of headcount: median error still 60-93%. "
-    "Output's error was 0.907 of headcount's against a bar of 0.9, so headcount was kept."
-)
-SCRUTINY = [
-    ("Rate outside ½-2× state median", "0.4%", "7-10%"),
-    ("State's records sharing one rate", "12-14%", ""),
-]
-SCRUTINY_NOTES = [
-    "Survey officers must justify unusual rates. The flag for standardised rates fired for electricity in all "
-    "three rounds (coal in 2022-23). Tariffs would look the same, so editing cannot be ruled out.",
-    "If editing removed a further 5% or 10% of extreme records, coverage would fall from about 90% to 84-86% "
-    "or 80-82%. Electricity errors may be understated.",
+HEADROOM_NOTES = [
+    "Range over the three rounds. Excess = emissions above the benchmark at the same output, as a share of "
+    "the class's tracked emissions. Industries with at least 10 factories (31-32 per round).",
+    "Within each class, intensity varies by a factor of six to seven and a half between the 25th and 75th "
+    "percentile.",
+    "All classes together: 72-75% of tracked emissions lie above the median, 87-88% above the 25th percentile.",
+    "These shares measure how unequal intensity is among peers. They shrink if product mix within an industry "
+    "really differs.",
 ]
 
 # ---- Lessons and limits --------------------------------------------------------------------------
-LESSONS = [
+FINDINGS = [
     (
-        "Use per-fuel, per-class ranges, as multiples",
-        "Reported was 0.82-1.18 × an electricity estimate and about 0.6-2.0 × a coal or LPG estimate. A headcount default is only an order-of-magnitude guess.",
+        "Small is not dirtier per rupee",
+        "Within an industry, no sign that small factories emit more per rupee; a gap above about 16% either "
+        "way is ruled out. The pooled doubling reflects industry mix.",
     ),
     (
-        "Combine ranges by simulation",
-        "Monte Carlo instead of the simple formula, sampling shared prices together. Proposed, not tested.",
-    ),
-    (
-        "Show how much rests on defaults",
-        "Coverage fell to 32% when every input was default. Warn when defaults dominate.",
-    ),
-    (
-        "Capture electricity bills first",
-        "The best estimate, and about 83% of 2023-24 emissions. Subject to the editing caveat.",
-    ),
-    ("Flag thin leads", "Say when the top source leads by under ten points."),
-    (
-        "Do not oversell a priority rule",
-        "Largest-first looks best, but on under 100 factories per round, against a random choice.",
+        "Where an information system pays",
+        "Peer spread dwarfs any size effect, and the excess is largest among large factories. A system that "
+        "benchmarks each factory against its industry points first to the most intensive large plants. "
+        "A design argument, not a result.",
     ),
 ]
-LIMITS = [
+LESSONS = [
+    ("Compare within an industry", "An intensity alone mostly reflects what a factory makes."),
     (
-        "Population",
-        "Registered factories (smallest about 10 workers); survey weights ignored.",
+        "Report intensity per rupee and excess in tonnes",
+        "A small factory can be far above its benchmark yet small in tonnes.",
     ),
-    ("Reference", "Reported, not metered; includes reporting errors and edits."),
-    ("Proxies", "Ranges belong to two rules and simulated behaviour."),
+    (
+        "Show the data behind each number",
+        "About a fifth of energy spend is on fuels without a quantity; say what a footprint omits.",
+    ),
+    ("Treat the excess as a question", "It is a prompt for an audit, not a verdict."),
+]
+LIMITS = [
+    ("Population", "Registered factories only; survey weights ignored in the main run."),
+    ("Reference", "Reported, not metered."),
+    (
+        "Fuels",
+        "Liquid fuels, firewood and own generation absent; about a fifth of energy spend untracked.",
+    ),
+    ("Industry", "Two-digit divisions are broad; product mix can differ by size."),
+    ("Output", "Value, not physical quantity, so prices enter the intensity."),
+    ("Causation", "Size is not assigned; associations only."),
     (
         "Independence",
         "Rounds share a survey and probably many factories: stability, not replication.",
     ),
-    ("Clusters", "Coal and LPG cells rest on 21-32 states."),
-    ("Fuels", "Liquid fuels and firewood absent."),
-    ("Few inputs", "At most three per factory; only 9-10% have two or more."),
-    ("Scores", "Trust scores stay uncalibrated; only ranges are calibrated."),
-    ("System", "Not tested with users, buyers or lenders."),
-    ("Literature", "The search was limited."),
+    ("Headroom", "A statistic of peers, not a technical potential."),
+    ("System", "Not tested with users; benchmark and excess not yet in the interface."),
 ]
 NEXT_STEPS = (
-    "Next: audited or metered units, liquid fuels and firewood, a full comparison with pedigree-matrix "
-    "calibration, and a usability study with unit owners and lenders."
+    "Next: physical output and finer industry codes, liquid fuels and own generation, and a field test of "
+    "whether showing the benchmark leads factories to act."
 )
 
 # ---- References (the paper's bibliography, in its order) -------------------------------------------
@@ -324,26 +281,21 @@ REFERENCES = [
     'M. R. Ananthakumar and N. Roshna, "Greenhouse gas emissions from the informal sector in India," CSTEP, Bengaluru, 2018.',
     'T. Biswas, K. Ganesan and V. Gupta, "Greenhouse gases emission estimates for the informal manufacturing industry of India," CEEW, New Delhi, Issue Brief, May 2018.',
     'CSTEP, "Scope for deep decarbonisation in the MSME manufacturing sector," Rep. CSTEP-RR-2024-03, Jun. 2024.',
-    'B. P. Weidema and M. S. Wesnæs, "Data quality management for life cycle inventories," J. Cleaner Prod., vol. 4, no. 3-4, pp. 167-174, 1996.',
-    'A. Ciroth, S. Muller, B. Weidema and P. Lesage, "Empirically based uncertainty factors for the pedigree matrix in ecoinvent," Int. J. Life Cycle Assess., vol. 21, no. 9, pp. 1338-1348, 2016.',
-    'N. Ryan, "Energy productivity and energy demand: Experimental evidence from Indian manufacturing plants," NBER Working Paper 24619, May 2018.',
-    'E. Duflo, M. Greenstone, R. Pande and N. Ryan, "Truth-telling by third-party auditors and the response of polluting firms," Quart. J. Econ., vol. 128, no. 4, pp. 1499-1545, 2013.',
     'B. Goldar and P. Majumder, "Spatial heterogeneity in carbon emissions intensity and the role of foreign direct investment," Climate Change Econ., vol. 16, no. 3, 2025.',
+    'A. Trianni, E. Cagno and S. Farné, "Barriers, drivers and decision-making process for industrial energy efficiency: A broad study among manufacturing small and medium-sized enterprises," Appl. Energy, vol. 162, pp. 1537-1551, 2016.',
+    'P. Thollander and M. Ottosson, "Energy management practices in Swedish energy-intensive industries," J. Cleaner Prod., vol. 18, no. 12, pp. 1125-1133, 2010.',
+    'N. Ryan, "Energy productivity and energy demand: Experimental evidence from Indian manufacturing plants," NBER Working Paper 24619, May 2018.',
+    'J. Ke, L. Price, M. McNeil, N. Z. Khanna and N. Zhou, "Analysis and practices of energy benchmarking for industry from the perspective of systems engineering," Energy, vol. 54, pp. 32-44, 2013.',
     'M. Rentschler et al., "Organizational data readiness for corporate carbon footprint calculation," Cleaner Environ. Syst., vol. 22, Art. no. 100501, 2026.',
     'K. Halat, S. Childe, N. Golding and J. Summerscales, "Scope 3 carbon emissions assessment for manufacturing SMEs," Corp. Soc. Responsib. Environ. Manag., vol. 33, no. 5, pp. 6302-6321, 2026.',
-    'J. Gibson and S. Rozelle, "Prices and unit values in poverty measurement and tax reform analysis," World Bank Econ. Rev., vol. 19, no. 1, pp. 69-97, 2005.',
-    'J. Oh and D. Min, "Prediction of energy consumption for manufacturing SMEs considering industry characteristics," Energy, vol. 300, Art. no. 131621, 2024.',
-    'P. Hou, J. Cai, S. Qu and M. Xu, "Estimating missing unit process data in life cycle assessment using a similarity-based approach," Environ. Sci. Technol., vol. 52, no. 9, pp. 5259-5267, 2018.',
-    'B. Zhao, C. Shuai, P. Hou, S. Qu and M. Xu, "Estimation of unit process data for life cycle assessment using a decision tree-based approach," Environ. Sci. Technol., vol. 55, no. 12, pp. 8439-8446, 2021.',
-    'S. Muller et al., "The application of the pedigree approach to the distributions foreseen in ecoinvent v3," Int. J. Life Cycle Assess., vol. 21, no. 9, pp. 1327-1337, 2016.',
-    "J. Penman et al., Eds., Good Practice Guidance and Uncertainty Management in National Greenhouse Gas Inventories, IPCC, 2000.",
     'L. Klaßen and C. Stoll, "Harmonizing corporate carbon footprints," Nat. Commun., vol. 12, 2021.',
     'T. Busch, M. Johnson and T. Pioch, "Corporate carbon performance data: Quo vadis?" J. Ind. Ecol., vol. 26, no. 1, pp. 350-363, 2022.',
+    'E. Duflo, M. Greenstone, R. Pande and N. Ryan, "Truth-telling by third-party auditors and the response of polluting firms," Quart. J. Econ., vol. 128, no. 4, pp. 1499-1545, 2013.',
+    'B. P. Weidema and M. S. Wesnæs, "Data quality management for life cycle inventories," J. Cleaner Prod., vol. 4, no. 3-4, pp. 167-174, 1996.',
     'Central Electricity Authority, "CO2 baseline database for the Indian power sector, user guide, version 20.0," Dec. 2024.',
     'MoSPI, "Annual Survey of Industries 2022-23, 2023-24 and 2024-25: Unit-level data," National Data Archive, microdata.gov.in.',
     'B. Efron, "Bootstrap methods: Another look at the jackknife," Ann. Statist., vol. 7, no. 1, pp. 1-26, 1979.',
     'C. A. Field and A. H. Welsh, "Bootstrapping clustered data," J. Roy. Statist. Soc. B, vol. 69, no. 3, pp. 369-390, 2007.',
-    'S. Holm, "A simple sequentially rejective multiple test procedure," Scand. J. Statist., vol. 6, no. 2, pp. 65-70, 1979.',
 ]
 DATA_CREDIT = (
     "ASI unit-level data: MoSPI National Data Archive. Only aggregate results are shown; unit-level data are "
